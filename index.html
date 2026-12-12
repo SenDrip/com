@@ -2427,65 +2427,47 @@
         <!-- =================================================================
              PIED DE PAGE NOIR CARBONE (#0A0A0A) + EMPLACEMENT 4 LOGO BLANC (26px) + N.M.T + ADMIN
              ================================================================= -->
-        <footer class="site-footer">
-            <div class="footer-inner">
-                <div class="footer-columns">
-                    <div>
-                        <svg class="kinetic-logo-footer" viewBox="0 0 184 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SenDrip Monochrome Blanc">
-                            <path d="M3 29L13 7H22L12 29H3Z" fill="#FFFFFF"/>
-                            <path d="M17 29L25 11H33L25 29H17Z" fill="#A1A1AA"/>
-                            <text x="41" y="26" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="24" letter-spacing="-0.04em" fill="#FFFFFF">SenDrip</text>
-                        </svg>
-                        <p style="font-size: 13px; line-height: 1.6; max-width: 260px;">
-                           Fini de courir partout pour dénicher les pièces qui font parler. SenDrip centralise les pièces les plus stylées le tout livrés en moins de 24h
-                         </p>
-                         
-                         
-                    <div>
-                        <div class="footer-col-title">Collections</div>
-                        <ul class="footer-list">
-                            <li><a href="#" onclick="event.preventDefault(); showCatalogView('all');">Tout le catalogue</a></li>
-                            <li><a href="#" onclick="event.preventDefault(); showCatalogView('ensembles');">Ensembles</a></li>
-                            <li><a href="#" onclick="event.preventDefault(); showCatalogView('hauts');">Hauts</a></li>
-                            <li><a href="#" onclick="event.preventDefault(); showCatalogView('bas');">Bas</a></li>
-                            <li><a href="#" onclick="event.preventDefault(); showCatalogView('accessoires');">Accessoires</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <div class="footer-col-title">Service Client Dakar</div>
-                        <ul class="footer-list">
-                            <li><a href="#" onclick="event.preventDefault(); showToast('Livraison offerte à Dakar dès 45 000 FCFA');">Livraison offerte dès 45 000 FCFA</a></li>
-                            <li><a href="#" onclick="event.preventDefault(); showToast('Échange de taille gratuit sous 24 h à Dakar');">Échange de taille gratuit 24 h</a></li>
-                        </ul>
-                    </div>
-
-                    
-                </div>
-                <div>
-                        <div class="footer-col-title">Paiements acceptés</div>
-                        <div style="display: flex; flex-direction: column;">
-                            <span class="footer-pay-tag">Paiement à la livraison</span>
-                            <span class="footer-pay-tag">Wave</span>
-                            <span class="footer-pay-tag">Orange Money</span>
-                        </div>
-                    </div>
-
-                <div class="footer-bottom-row">
-                    <span>© 2026 SenDrip — Dakar, Sénégal. Tous droits réservés.</span>
-                    <button type="button" class="footer-admin-btn" onclick="openAdminPasswordModal()" title="Accès Administrateur">
-                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                            <path d="M7 11V7a5 5 0 0110 0v4"/>
-                        </svg>
-                        <span>Admin</span>
-                    </button>
-                </div>
-
-                <!-- Signature N.M.T centrée tout en bas -->
-               <div class="footer-nmt-signature" style="text-align: center; width: 100%; margin-top: 10px;">N.M.T</div>
+        <footer class="site-footer"><div class="footer-inner">
+        <div class="footer-columns" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-bottom: 20px;">
+            <div>
+                <div class="footer-brand">// SenDrip</div>
+                <p style="font-size: 13px; color: #A1A1AA; margin-top: 8px;">Fini de courir partout pour dénicher les pièces qui font parler. SenDrip centralise les pièces les plus stylées le tout livrés en moins de 24h</p>
             </div>
-        </footer>
+            <div>
+                <div class="footer-col-title">Collections</div>
+                <ul class="footer-list">
+                    <li><a href="#" onclick="event.preventDefault(); showCatalogView('all');">Tout le catalogue</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); showCatalogView('ensembles');">Ensembles</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); showCatalogView('hauts');">Hauts</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); showCatalogView('bas');">Bas</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); showCatalogView('accessoires');">Accessoires</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Service Client Dakar</div>
+                <ul class="footer-list">
+                    <li><a href="#" onclick="event.preventDefault(); showToast('Livraison offerte à Dakar dès 45 000 FCFA');">Livraison offerte dès 45 000 FCFA</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); showToast('Échange de taille gratuit sous 24 h');">Échange de taille gratuit 24 h</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Paiements acceptés</div>
+                <div style="display: flex; flex-direction: column;">
+                    <span class="footer-pay-tag">Paiement à la livraison</span>
+                    <span class="footer-pay-tag">Wave</span>
+                    <span class="footer-pay-tag">Orange Money</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom-row" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 14px;">
+            <span>© 2026 SenDrip — Dakar, Sénégal. Tous droits réservés.</span>
+            <button type="button" class="footer-admin-btn" onclick="openAdminPasswordModal()">
+                <span>Admin</span>
+            </button>
+            <div class="footer-nmt-signature" style="text-align: center; width: 100%; margin-top: 6px;">N.M.T</div>
+        </div>
+    </div></footer>
     </div>
 
     <!-- =====================================================================
