@@ -4798,9 +4798,9 @@ window.toggleCartShippingDisplay = function(isChecked) {
             node.textContent = String(val.note).replace(".", ",");
           }
           if (val.avis !== "" && /\(\s*\d+\s*(avis)?\s*\)/i.test(t)) {
-            node.textContent = (${val.avis} avis);
+            node.textContent = `(${val.avis} avis)`;
           } else if (val.avis !== "" && /^\s*\d+\s*avis\s*$/i.test(t)) {
-            node.textContent = ${val.avis} avis;
+            node.textContent = `${val.avis} avis`;
           }
         });
       });
