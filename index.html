@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600&display=swap" rel="stylesheet">
     <!-- Carte interactive gratuite Leaflet.js pour Dakar -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -2103,7 +2104,16 @@
         .toast-banner.show {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
-        }
+        }.brand-anchor .brand-name,
+.brand-anchor span,
+.reviews-signature-brand .brand-name,
+.reviews-signature-brand span,
+.footer-brand .brand-name,
+.footer-brand span {
+  font-family: 'Syne', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.015em !important;
+}
     </style>
 </head>
 <body>
