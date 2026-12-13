@@ -2175,7 +2175,7 @@
         <section id="adminView" aria-label="Espace Administrateur SenDrip">
             <div class="admin-header-bar">
                 <div>
-                    <img src="logo-s.png.jpeg" alt="SenDrip" class="logo-top">
+                    <img src="logo-s.png.png" alt="SenDrip" class="logo-top">
                     <h1 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.03em;">
                         Espace Administrateur SenDrip
                     </h1>
@@ -4761,6 +4761,78 @@ window.toggleCartShippingDisplay = function(isChecked) {
   window.senDripFirebase = { app, db, collection, getDocs, getDoc, setDoc, doc };
   console.log("SenDrip Firestore prêt :", app.name);
   if (typeof syncFromFirestore === "function") syncFromFirestore();
+</script>
+<script>
+(function () {
+  const KEY = "sendrip_article_reviews_v1";
+  const loadData = () => JSON.parse(localStorage.getItem(KEY) || "{}");
+  const saveData = (d) => localStorage.setItem(KEY, JSON.stringify(d));
+
+  function enhanceAdmin() {
+    const data = loadData();
+
+    const addForm = document.querySelector("form") || document.body;
+    const priceBarInput = Array.from(addForm.querySelectorAll("input, label")).find(
+      (el) => /prix barré/i.test(el.textContent || "")
+    );
+    if (priceBarInput && !document.getElementById("sd-new-avis")) {
+      const parent = priceBarInput.closest("div")?.parentElement || priceBarInput.parentElement;
+      if (parent) {
+        const row = document.createElement("div");
+        row.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;";
+        row.innerHTML = `
+          <div>
+            <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Avis</label>
+            <input id="sd-new-avis" type="number" min="0" placeholder="Ex: 120" style="width:100%;padding:8px 10px;border:1px solid #d0d5dd;border-radius:8px;font-size:13px;">
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Note (/5)</label>
+            <input id="sd-new-note" type="number" min="0" max="5" step="0.1" placeholder="Ex: 4.8" style="width:100%;padding:8px 10px;border:1px solid #d0d5dd;border-radius:8px;font-size:13px;">
+          </div>
+        `;
+        parent.insertAdjacentElement("afterend", row);
+      }
+    }
+
+    document.querySelectorAll("*").forEach((el) => {
+      if (
+        el.children.length === 0 &&
+        /stock\s*:/i.test(el.textContent || "") &&
+        !el.dataset.sdRatingDone
+      ) {
+        el.dataset.sdRatingDone = "1";
+        const card = el.closest("[class*='item'], [class*='row'], [class*='card'], div") || el.parentElement;
+        const title = (card?.querySelector("strong, h3, h4, b")?.textContent || el.textContent).trim();
+        const current = data[title] || { avis: "", note: "" };
+
+        const wrap = document.createElement("span");
+        wrap.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:12px;";
+        wrap.innerHTML = `
+          <span>Avis :</span>
+          <input type="number" min="0" value="${current.avis}" placeholder="0" style="width:54px;padding:2px 5px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px;">
+          <span>Note :</span>
+          <input type="number" min="0" max="5" step="0.1" value="${current.note}" placeholder="4.8" style="width:48px;padding:2px 5px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px;">
+        `;
+
+        const [avisInp, noteInp] = wrap.querySelectorAll("input");
+        const onChange = () => {
+          const fresh = loadData();
+          fresh[title] = { avis: avisInp.value, note: noteInp.value };
+          saveData(fresh);
+        };
+        avisInp.addEventListener("change", onChange);
+        noteInp.addEventListener("change", onChange);
+        el.insertAdjacentElement("afterend", wrap);
+      }
+    });
+  }
+
+  const obs = new MutationObserver(enhanceAdmin);
+  document.addEventListener("DOMContentLoaded", () => {
+    enhanceAdmin();
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
 </script>
 </body>
 </html>
