@@ -4767,6 +4767,45 @@ window.toggleCartShippingDisplay = function(isChecked) {
   const KEY = "sendrip_article_reviews_v1";
   const loadData = () => JSON.parse(localStorage.getItem(KEY) || "{}");
   const saveData = (d) => localStorage.setItem(KEY, JSON.stringify(d));
+  const norm = (s) => (s || "").toLowerCase().replace(/\s+/g, " ").trim();
+
+  function applyToStorefront() {
+    const data = loadData();
+    const entries = Object.entries(data).filter(([, v]) => v && (v.avis !== "" || v.note !== ""));
+    if (!entries.length) return;
+
+    entries.forEach(([title, val]) => {
+      const target = norm(title);
+      if (!target) return;
+
+      document.querySelectorAll("h2, h3, h4, strong, b, p, span, div").forEach((el) => {
+        if (el.closest("#admin_view")) return;
+        if (el.children.length > 0) return;
+        if (norm(el.textContent) !== target) return;
+
+        let card = el.parentElement;
+        for (let i = 0; i < 4 && card && card.tagName !== "BODY"; i++) {
+          const text = card.textContent || "";
+          if (/fcfa|avis|★|\/5/i.test(text)) break;
+          card = card.parentElement;
+        }
+        if (!card) return;
+
+        card.querySelectorAll("span, p, div, small").forEach((node) => {
+          if (node.children.length > 0) return;
+          const t = node.textContent || "";
+          if (val.note !== "" && /^\s*[0-5]([.,]\d)?(\s*\/\s*5)?\s*$/.test(t)) {
+            node.textContent = String(val.note).replace(".", ",");
+          }
+          if (val.avis !== "" && /\(\s*\d+\s*(avis)?\s*\)/i.test(t)) {
+            node.textContent = (${val.avis} avis);
+          } else if (val.avis !== "" && /^\s*\d+\s*avis\s*$/i.test(t)) {
+            node.textContent = ${val.avis} avis;
+          }
+        });
+      });
+    });
+  }
 
   function enhanceAdmin() {
     const data = loadData();
@@ -4791,6 +4830,22 @@ window.toggleCartShippingDisplay = function(isChecked) {
           </div>
         `;
         parent.insertAdjacentElement("afterend", row);
+
+        const formEl = row.closest("form");
+        if (formEl) {
+          formEl.addEventListener("submit", () => {
+            const nameInp = formEl.querySelector("input[type='text']");
+            const name = (nameInp?.value || "").trim();
+            const avis = document.getElementById("sd-new-avis")?.value || "";
+            const note = document.getElementById("sd-new-note")?.value || "";
+            if (name && (avis !== "" || note !== "")) {
+              const fresh = loadData();
+              fresh[name] = { avis, note };
+              saveData(fresh);
+              setTimeout(applyToStorefront, 100);
+            }
+          });
+        }
       }
     }
 
@@ -4801,8 +4856,12 @@ window.toggleCartShippingDisplay = function(isChecked) {
         !el.dataset.sdRatingDone
       ) {
         el.dataset.sdRatingDone = "1";
-        const card = el.closest("[class*='item'], [class*='row'], [class*='card'], div") || el.parentElement;
-        const title = (card?.querySelector("strong, h3, h4, b")?.textContent || el.textContent).trim();
+        let card = el.parentElement;
+        for (let i = 0; i < 4 && card && !card.querySelector("strong, h3, h4, b"); i++) {
+          card = card.parentElement;
+        }
+        const title = (card?.querySelector("strong, h3, h4, b")?.textContent || "").trim();
+        if (!title) return;
         const current = data[title] || { avis: "", note: "" };
 
         const wrap = document.createElement("span");
@@ -4819,17 +4878,27 @@ window.toggleCartShippingDisplay = function(isChecked) {
           const fresh = loadData();
           fresh[title] = { avis: avisInp.value, note: noteInp.value };
           saveData(fresh);
+          applyToStorefront();
         };
-        avisInp.addEventListener("change", onChange);
-        noteInp.addEventListener("change", onChange);
+        avisInp.addEventListener("input", onChange);
+        noteInp.addEventListener("input", onChange);
         el.insertAdjacentElement("afterend", wrap);
       }
     });
   }
 
-  const obs = new MutationObserver(enhanceAdmin);
-  document.addEventListener("DOMContentLoaded", () => {
+  let busy = false;
+  const run = () => {
+    if (busy) return;
+    busy = true;
     enhanceAdmin();
+    applyToStorefront();
+    busy = false;
+  };
+
+  const obs = new MutationObserver(run);
+  document.addEventListener("DOMContentLoaded", () => {
+    run();
     obs.observe(document.body, { childList: true, subtree: true });
   });
 })();
