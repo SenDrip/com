@@ -4902,6 +4902,31 @@ window.toggleCartShippingDisplay = function(isChecked) {
     obs.observe(document.body, { childList: true, subtree: true });
   });
 })();
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button, input[type='submit']");
+  if (!btn || !/enregistrer/i.test(btn.textContent || btn.value || "")) return;
+  setTimeout(() => {
+    try {
+      const raw = localStorage.getItem("sendrip_article_reviews_v1");
+      if (!raw) return;
+      const map = JSON.parse(raw);
+      document.querySelectorAll("*").forEach((el) => {
+        if (el.closest("#admin_view") || el.children.length > 0) return;
+        const t = (el.textContent || "").trim();
+        Object.entries(map).forEach(([prod, val]) => {
+          if (!prod || !val) return;
+          const card = el.closest("div, article, li, section");
+          if (!card || !new RegExp(prod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(card.textContent || "")) return;
+          if (val.note !== "" && /^★/.test(t) && /\(\s*\d+\s*\)/.test(t)) {
+            const n = String(val.note).replace(",", ".");
+            const a = val.avis !== "" ? val.avis : (t.match(/\(\s*(\d+)\s*\)/)?.[1] || "");
+            el.textContent = a ? `★ ${n} (${a})` : `★ ${n}`;
+          }
+        });
+      });
+    } catch (_) {}
+  }, 150);
+});
 </script>
 </body>
 </html>
