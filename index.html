@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="sd-intro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SenDrip — L'essentiel Streetwear à Dakar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=Syne:wght@600&display=swap" rel="stylesheet">
     <!-- Carte interactive gratuite Leaflet.js pour Dakar -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -2114,7 +2113,120 @@
   font-weight: 600 !important;
   letter-spacing: 0.015em !important;
 }
-    </style>
+
+/* ===== SenDrip v10 : finitions design, favoris, compte, menu ===== */
+:root{--shadow-soft:0 1px 2px rgba(10,10,10,.04),0 10px 28px -14px rgba(10,10,10,.16)}
+.site-header{background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--border-light)}
+.brand-anchor span{font-family:"Syne",sans-serif;font-weight:600;letter-spacing:-.02em}
+#home-view-section{position:relative;isolation:isolate;overflow-x:clip}
+#home-view-section::before,#home-view-section::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:620px;pointer-events:none}
+#home-view-section::before{background:radial-gradient(65% 95% at 50% 0%,rgba(15,61,145,.20),rgba(15,61,145,.07) 50%,rgba(15,61,145,0) 78%)}
+#home-view-section::after{background-image:radial-gradient(rgba(15,61,145,.17) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(75% 85% at 50% 0%,#000 10%,transparent 75%);mask-image:radial-gradient(75% 85% at 50% 0%,#000 10%,transparent 75%)}
+@media(max-width:600px){#home-view-section::before,#home-view-section::after{height:480px}}
+.hero-title{letter-spacing:-.035em;text-wrap:balance}
+.btn-blue{box-shadow:0 8px 20px -10px rgba(15,61,145,.7)}
+.product-card{transition:transform .25s ease}
+.product-card:hover{transform:translateY(-3px)}
+.product-media-box{position:relative;overflow:hidden;border-radius:14px;box-shadow:var(--shadow-soft)}
+.card-title{letter-spacing:-.01em}
+.card-price-current{font-weight:800;letter-spacing:-.02em}
+.hdr-actions{display:flex;align-items:center;gap:2px}
+.hdr-ico{position:relative;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-black);transition:background .15s}
+.hdr-ico:hover{background:var(--bg-soft)}
+.sd-dot{display:none;position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--status-dot);border:2px solid #fff}
+.sd-logged .sd-dot{display:block}
+.fav-btn{position:absolute;top:10px;right:10px;z-index:7;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:var(--ink-black);box-shadow:0 2px 8px rgba(10,10,10,.12);transition:transform .15s}
+.fav-btn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fav-btn:active{transform:scale(.88)}
+.fav-btn.on{color:var(--accent-blue)}
+.fav-btn.on svg{fill:currentColor}
+.sd-ov{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.sd-ov.open{opacity:1;pointer-events:auto}
+.sd-side{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);z-index:210;background:#fff;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;padding:18px 20px 28px}
+.sd-side.open{transform:none}
+.sd-side-head,.sd-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;font-size:17px}
+.sd-x{width:36px;height:36px;border-radius:50%;font-size:16px;background:var(--bg-soft);flex-shrink:0}
+.sd-side-nav{display:flex;flex-direction:column;margin-top:14px}
+.sd-side-nav>button,.sd-side-nav>a{text-align:left;padding:13px 2px;font-size:15px;font-weight:600;border-bottom:1px solid var(--border-light)}
+.sd-side details{margin-top:14px;font-size:13.5px;color:var(--ink-slate);line-height:1.5}
+.sd-side summary{font-weight:700;color:var(--ink-black);cursor:pointer}
+.sd-panel{position:fixed;inset:0;z-index:205;background:#fff;overflow-y:auto;padding:14px 16px 40px;opacity:0;pointer-events:none;transition:opacity .2s}
+.sd-panel.open{opacity:1;pointer-events:auto}
+.sd-panel>*{max-width:1200px;margin-left:auto;margin-right:auto}
+.sd-panel-head input{flex:1;min-width:0;padding:12px 16px;border:1px solid var(--border-light);border-radius:999px;background:var(--bg-soft);font:inherit;font-size:15px;outline:none}
+.sd-panel-head input:focus{border-color:var(--accent-blue)}
+#sd-grid{margin-top:18px}
+#sd-empty{text-align:center;color:var(--ink-slate);padding:48px 12px;font-size:14px}
+.sd-modal{position:fixed;left:50%;top:50%;z-index:220;width:min(400px,92vw);max-height:90vh;overflow-y:auto;background:#fff;border-radius:18px;padding:24px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.2s;box-shadow:0 24px 60px -20px rgba(10,10,10,.4)}
+.sd-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.sd-modal h2{font-family:"Plus Jakarta Sans",sans-serif;font-size:21px;letter-spacing:-.03em}
+.sd-sub{font-size:13px;color:var(--ink-slate);margin:4px 0 14px}
+.sd-modal label{display:block;font-size:12px;font-weight:600;margin-bottom:10px}
+.sd-modal input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--border-light);border-radius:10px;font:inherit;font-size:14px}
+.sd-modal input:focus{outline:none;border-color:var(--accent-blue)}
+.sd-wide{width:100%;padding:12px;font-size:14px;margin-top:8px}
+.sd-link{display:block;margin:10px auto 0;font-size:13px;font-weight:600;color:var(--accent-blue);text-decoration:underline}
+.sd-err{color:#B91C1C;font-size:12.5px;min-height:16px;margin-bottom:4px}
+.sd-social{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 4px;font-size:13px;color:#A1A1AA}
+.sd-social-row{display:flex;gap:10px}
+.sd-social-row a{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);color:#fff;transition:background .15s}
+.sd-social-row a:hover{background:var(--accent-blue)}
+.sd-social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sd-social p a{color:#fff;font-weight:600}
+
+    .sd-social-row{gap:18px}
+.sd-social-row a{width:auto;height:auto;border:0;border-radius:0;flex-direction:column;gap:6px;color:inherit}
+.sd-social-row a:hover{background:none}
+.sd-ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.28);color:#fff;transition:.18s}
+.sd-social-row a:hover .sd-ic,.sd-social-row a:active .sd-ic{background:var(--accent-blue);border-color:var(--accent-blue);transform:translateY(-2px)}
+.sd-social-row small{font-size:11px;opacity:.75}
+.sd-social-row a.off{opacity:.45}
+.sd-hint{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.sd-social.light{align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--border-light);color:var(--ink-slate)}
+.sd-social.light .sd-social-row a{color:var(--ink-black)}
+.sd-social.light .sd-ic{border-color:var(--border-light);color:var(--ink-black)}
+.sd-social.light a:hover .sd-ic{color:#fff}
+.sd-scroll{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent-blue);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--border-light);box-shadow:0 8px 22px -8px rgba(10,10,10,.3);transition:opacity .25s,transform .25s}
+.sd-scroll svg{transition:transform .3s}
+.sd-scroll.up svg{transform:rotate(180deg)}
+.sd-scroll:hover{transform:translateX(-50%) translateY(-2px)}
+.sd-scroll.hide{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(10px)}
+.reviews-signature-section .sd-social.light{margin-top:6px;width:100%;max-width:420px}
+.sd-contact-link{font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.sd-flash .sd-social-row{animation:sdPulse 1.1s ease 1}
+@keyframes sdPulse{0%,100%{transform:none}40%{transform:scale(1.08)}}
+.product-media-box{background:var(--bg-white)}
+.carousel-slide-3,.modal-slide-frame{position:relative;overflow:hidden;padding:0;background:var(--bg-white);contain:paint}
+.carousel-slide-3 img.slide-main,.modal-slide-frame img.slide-main{position:relative;z-index:1;transform:none}
+.carousel-slide-3 img.slide-bd,.modal-slide-frame img.slide-bd{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);object-fit:cover;filter:blur(18px) saturate(1.15);opacity:.55;transform:none;pointer-events:none}
+@keyframes sdGlow{from{opacity:0;transform:scale(.8) translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes sdFade{from{opacity:0}to{opacity:1}}
+@keyframes sdRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sd-intro #home-view-section::before{animation:sdGlow 1.6s cubic-bezier(.2,.7,.2,1) backwards}
+.sd-intro #home-view-section::after{animation:sdFade 2.2s ease .25s backwards}
+.sd-intro .hero-section>*{animation:sdRise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.sd-intro .hero-section>:nth-child(2){animation-delay:.12s}
+.sd-intro .hero-section>:nth-child(3){animation-delay:.24s}
+.sd-intro .hero-section>:nth-child(4){animation-delay:.36s}
+.sd-intro .hero-section>:nth-child(5){animation-delay:.48s}
+@media(prefers-reduced-motion:reduce){.sd-intro *,.sd-intro *::before,.sd-intro *::after{animation:none!important}}
+.sd-share{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-soft);color:var(--ink-black);margin-left:auto;margin-right:8px;flex-shrink:0}
+.sd-ord{border:1px solid var(--border-light);border-radius:14px;padding:16px;margin-bottom:14px}
+.sd-ord-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:14px;color:var(--ink-slate)}
+.sd-ord-top b{color:var(--ink-black)}
+.sd-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+.sd-steps div{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.sd-steps div::before{content:"";position:absolute;top:6px;right:50%;width:100%;height:2px;background:var(--border-light)}
+.sd-steps div:first-child::before{display:none}
+.sd-steps div.on::before{background:var(--accent-blue)}
+.sd-steps i{position:relative;z-index:1;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--border-light)}
+.sd-steps .on i{background:var(--accent-blue);border-color:var(--accent-blue)}
+.sd-steps small{font-size:10.5px;color:var(--ink-muted);line-height:1.2}
+.sd-steps .on small{color:var(--ink-black);font-weight:600}
+.sd-ord ul{font-size:13px;color:var(--ink-slate);padding-left:18px}
+.sd-ord-total{font-weight:700;margin-top:8px;font-size:14px}
+#sd-orders{max-width:640px}
+</style>
 </head>
 <body>
 
@@ -2150,13 +2262,13 @@
                     <a href="#" class="header-nav-link" data-rub="chaussures" onclick="event.preventDefault(); showCatalogView('chaussures');">Chaussures</a>
                 </nav>
 
-                <button type="button" class="header-cart-btn" onclick="openCartDrawer()" aria-label="Ouvrir le panier">
+                <div class="hdr-actions"><button type="button" class="hdr-ico" onclick="sdOpenPanel('search')" aria-label="Rechercher"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg></button><button type="button" class="hdr-ico" id="sd-acc-btn" onclick="sdOpenAuth()" aria-label="Mon compte"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><i class="sd-dot"></i></button><button type="button" class="header-cart-btn" onclick="openCartDrawer()" aria-label="Ouvrir le panier">
                     <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
                         <path d="M3 6h18M16 10a4 4 0 01-8 0"/>
                     </svg>
                     <span id="header-cart-count" class="cart-badge-count">0</span>
-                </button>
+                </button><button type="button" class="hdr-ico" onclick="sdOpenMenu()" aria-label="Menu"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
             </div>
 
             <nav class="mobile-nav-strip" aria-label="Rubriques mobile">
@@ -2170,7 +2282,7 @@
         </header>
 
         <!-- =================================================================
-             ESPACE ADMIN COMPLET (#adminView — MOT DE PASSE : Amadousouleymane216)
+             ESPACE ADMIN COMPLET (#adminView)
              ================================================================= -->
         <section id="adminView" aria-label="Espace Administrateur SenDrip">
             <div class="admin-header-bar">
@@ -2238,6 +2350,7 @@
                                     <option value="hauts">Hauts</option>
                                     <option value="bas">Bas</option>
                                     <option value="accessoires">Accessoires</option>
+                                    <option value="chaussures">Chaussures</option>
                                 </select>
                             </div>
                             <div class="field-group">
@@ -2252,6 +2365,7 @@
                                 <label for="admin-prod-old">Prix barré (FCFA) *</label>
                                 <input type="number" id="admin-prod-old" class="field-input" placeholder="95000" min="1000" step="500" required>
                             </div>
+                            <p class="span-2" style="font-size:12px;color:var(--ink-slate)">Collez le <strong>lien direct</strong> de chaque image (il finit par .jpg, .png ou .webp). Sur Postimages : choisissez « Lien direct ». Les photos ne sont ni compressées ni rognées par le site.</p>
                             <div class="field-group span-2">
                                 <label for="admin-prod-img1">URL / chemin Image 1 (Vue face) *</label>
                                 <input type="text" id="admin-prod-img1" class="field-input" placeholder="images/article-1.jpg ou https://..." required>
@@ -2268,6 +2382,8 @@
                                 <label for="admin-prod-desc">Description *</label>
                                 <textarea id="admin-prod-desc" class="field-input" rows="2" placeholder="Détails tissu, coupe et finitions..." required></textarea>
                             </div>
+                            <div class="field-group"><label for="admin-prod-rating">Note affichée (0 à 5)</label><input type="number" id="admin-prod-rating" class="field-input" placeholder="4.8" min="0" max="5" step="0.1"></div>
+                            <div class="field-group"><label for="admin-prod-reviews">Nombre d'avis</label><input type="number" id="admin-prod-reviews" class="field-input" placeholder="42" min="0" step="1"></div>
                             <div class="span-2" style="display: flex; align-items: center; gap: 8px;">
                                 <input type="checkbox" id="admin-prod-featured" style="width: 16px; height: 16px; accent-color: #0F3D91; flex-shrink: 0;">
                                 <label for="admin-prod-featured" style="font-size: 13px; font-weight: 600; cursor: pointer;">Afficher dans la vitrine d'accueil (4 ensembles phares)</label>
@@ -2327,6 +2443,10 @@
                                 </div>
                             </div>
                             <div class="field-group">
+                                <label for="admin-promo-max">Nombre d'utilisations maximum (vide = illimité)</label>
+                                <input type="number" id="admin-promo-max" class="field-input" placeholder="Ex : 20" min="1" step="1">
+                            </div>
+                            <div class="field-group">
                                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                                     <label>Articles éligibles *</label>
                                     <button type="button" style="font-size: 11.5px; font-weight: 600; color: var(--accent-blue); text-decoration: underline;" onclick="toggleAllAdminPromoChecks()">Tout cocher / décocher</button>
@@ -2368,6 +2488,15 @@
     <input type="checkbox" id="admin-show-shipping-cart" onchange="toggleCartShippingDisplay(this.checked)">
     <span>Afficher la livraison dans le panier</span>
 </label>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border-light); padding-top: 16px;">
+                        <h2 style="font-size: 15px;">Réseaux sociaux (affichés en bas du site)</h2>
+                        <p style="font-size: 12.5px; color: var(--ink-slate); margin-bottom: 10px;">Collez le lien complet. Un champ vide masque le bouton. WhatsApp utilise le numéro ci-dessus.</p>
+                        <input id="admin-social-instagram" class="field-input" placeholder="https://instagram.com/..." style="margin-bottom:8px">
+                        <input id="admin-social-snapchat" class="field-input" placeholder="https://snapchat.com/add/..." style="margin-bottom:8px">
+                        <input id="admin-social-tiktok" class="field-input" placeholder="https://tiktok.com/@..." style="margin-bottom:8px">
+                        <button type="button" class="btn-blue" style="width: 100%; padding: 12px; font-size: 13.5px;" onclick="saveAdminSocial()">Enregistrer les réseaux</button>
                     </div>
 
                     <div style="border-top: 1px solid var(--border-light); padding-top: 16px;">
@@ -2485,6 +2614,8 @@
                 <p class="reassurance-subcopy">
                     Ensembles techniques et pièces athlétiques sélectionnés avec soin. Paiement à la livraison, Wave ou Orange Money, et échange gratuit sous 24h.
                 </p>
+
+                <div id="sd-social" class="sd-social light"></div>
             </section>
         </div>
 
@@ -2523,6 +2654,8 @@
                 </div>
             </div>
         </div>
+
+        <div id="sd-footer-contact" class="sd-social"></div>
 
         <div class="footer-bottom-row" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 14px;">
             <span>© 2026 SenDrip — Dakar, Sénégal. Tous droits réservés.</span>
@@ -2570,9 +2703,9 @@
                 <button type="button" class="modal-arrow prev" id="sheet-prev-arrow" aria-label="Image précédente">‹</button>
                 <button type="button" class="modal-arrow next" id="sheet-next-arrow" aria-label="Image suivante">›</button>
                 <div class="carousel-track-3" id="sheet-carousel-track">
-                    <div class="modal-slide-frame"><img id="sheet-img-0" src="" alt=""></div>
-                    <div class="modal-slide-frame"><img id="sheet-img-1" src="" alt=""></div>
-                    <div class="modal-slide-frame"><img id="sheet-img-2" src="" alt=""></div>
+                    <div class="modal-slide-frame"><img class="slide-bd" id="sheet-bd-0" alt="" aria-hidden="true"><img class="slide-main" id="sheet-img-0" src="" alt=""></div>
+                    <div class="modal-slide-frame"><img class="slide-bd" id="sheet-bd-1" alt="" aria-hidden="true"><img class="slide-main" id="sheet-img-1" src="" alt=""></div>
+                    <div class="modal-slide-frame"><img class="slide-bd" id="sheet-bd-2" alt="" aria-hidden="true"><img class="slide-main" id="sheet-img-2" src="" alt=""></div>
                 </div>
                 <div class="carousel-dots-3">
                     <button type="button" class="carousel-dot-item active" aria-label="Vue 1"></button>
@@ -2590,6 +2723,7 @@
             <div class="modal-content-body">
                 <div class="modal-title-bar">
                     <h3 id="sheet-prod-title" class="modal-product-heading">Nom du produit</h3>
+                    <button type="button" class="sd-share" onclick="sdShare()" aria-label="Partager ce produit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg></button>
                     <button type="button" class="modal-close-x" onclick="closeProductModal()" aria-label="Fermer">×</button>
                 </div>
 
@@ -3077,12 +3211,13 @@
             ensembles: "Ensembles",
             hauts: "Hauts",
             bas: "Bas",
-            accessoires: "Accessoires"
+            accessoires: "Accessoires",
+            chaussures: "Chaussures"
         };
 
         const SLIDE_NAMES = ["Vue face", "Vue dos / détail", "Vue portée"];
         const FREE_SHIPPING_GOAL = 45000;
-        const ADMIN_SECRET = "Amadousouleymane216";
+        const ADMIN_EMAIL = "admin@sendrip.com"; // compte admin créé dans Firebase > Authentication
         const DAKAR_CENTER = [14.7167, -17.4677];
 
         const KEYS = {
@@ -3108,13 +3243,14 @@
                 localStorage.setItem(KEYS.promos, JSON.stringify(appState.promoCodes));
                 localStorage.setItem(KEYS.crossSell, JSON.stringify(appState.crossSellIds));
                 localStorage.setItem(KEYS.whatsapp, JSON.stringify(appState.whatsappPhone));
-                if (typeof window.saveSenDripDoc === "function") {
+                localStorage.setItem("sendrip_v9_extra", JSON.stringify(sdExtra()));
+                if (appState.isAdminLoggedIn && typeof window.saveSenDripDoc === "function") {
                     window.saveSenDripDoc("sendrip", "etat_site", {
                         products: appState.products,
-                        orders: appState.orders,
                         promos: appState.promoCodes,
                         crossSell: appState.crossSellIds,
-                        whatsapp: appState.whatsappPhone
+                        whatsapp: appState.whatsappPhone,
+                        extra: sdExtra()
                     });
                 }
             } catch (e) {}
@@ -3126,6 +3262,11 @@
             return `Un article a été livré à ${zone} ${timeAgo}`;
         }
 
+        const sdExtra = () => JSON.parse(JSON.stringify({ dakarShipping: appState.dakarShipping, outsideDakarShipping: appState.outsideDakarShipping, showShippingInCart: appState.showShippingInCart, social: appState.social }));
+        window.sdFavs = (() => { try { return JSON.parse(localStorage.getItem("sd_favs") || "[]"); } catch (e) { return []; } })();
+        window.sdIsFav = (id) => window.sdFavs.includes(id);
+        const sdUses = (p) => ((appState.promoUses || {})[p.code.toUpperCase()] || 0);
+        const sdNum = (id, min, max, fb) => { const v = document.getElementById(id).value; return v === "" ? fb : Math.min(max, Math.max(min, Number(v))); };
         let appState = {
             products: readStorage(KEYS.products, [...INITIAL_PRODUCTS]),
             orders: readStorage(KEYS.orders, [...INITIAL_ORDERS]),
@@ -3143,6 +3284,8 @@
             sortOrder: "popular",
             randomDakarMessage: drawRandomDakarActivity()
         };
+        Object.assign(appState, readStorage("sendrip_v9_extra", {}));
+        appState.social = Object.assign({ instagram: "", snapchat: "", tiktok: "" }, appState.social);
         async function syncFromFirestore() {
             if (typeof window.loadSenDripDoc !== "function") return;
             try {
@@ -3150,9 +3293,6 @@
                 if (!remote) return;
                 if (Array.isArray(remote.products) && remote.products.length > 0) {
                     appState.products = remote.products;
-                }
-                if (Array.isArray(remote.orders)) {
-                    appState.orders = remote.orders;
                 }
                 if (Array.isArray(remote.promos)) {
                     appState.promoCodes = remote.promos;
@@ -3163,6 +3303,8 @@
                 if (typeof remote.whatsapp === "string" && remote.whatsapp.trim() !== "") {
                     appState.whatsappPhone = remote.whatsapp;
                 }
+                try { appState.promoUses = Object.fromEntries((await window.loadSenDripCol("promoUses")).map(d => [d.id, d.n])); } catch (e) {}
+                if (remote.extra) { Object.assign(appState, remote.extra); appState.social = Object.assign({ instagram: "", snapchat: "", tiktok: "" }, appState.social); }
                 if (typeof renderStoreViews === "function") renderStoreViews();
                 if (typeof renderAdminAllTabs === "function") renderAdminAllTabs();
             } catch (e) {}
@@ -3424,6 +3566,7 @@
             return `
                 <article class="product-card" data-prod-id="${prod.id}">
                     <div class="product-media-box">
+                        <button type="button" class="fav-btn ${sdIsFav(prod.id) ? 'on' : ''}" data-fav="${prod.id}" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.5 1.1 4.3 2.4l1.3 1.9 1.3-1.9c.8-1.3 2.300-2.400 4.300-2.400 3.700 0 5.500 3.900 4 7.300C19.500 16.400 12 21 12 21z"/></svg></button>
                         <span class="card-stock-chip ${stockSpec.tierClass}">
                             <span class="dot-6"></span>
                             <span>${stockSpec.text}</span>
@@ -3432,13 +3575,16 @@
                         <button type="button" class="card-arrow-btn next" aria-label="Image suivante">›</button>
                         <div class="carousel-track-3">
                             <div class="carousel-slide-3">
-                                <img src="${imgs[0]}" alt="${prod.name} — vue face" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
+                                <img class="slide-bd" src="${imgs[0]}" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+                                <img class="slide-main" src="${imgs[0]}" alt="${prod.name} — vue face" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
                             </div>
                             <div class="carousel-slide-3">
-                                <img src="${imgs[1]}" alt="${prod.name} — vue dos" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
+                                <img class="slide-bd" src="${imgs[1]}" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+                                <img class="slide-main" src="${imgs[1]}" alt="${prod.name} — vue dos" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
                             </div>
                             <div class="carousel-slide-3">
-                                <img src="${imgs[2]}" alt="${prod.name} — vue portée" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
+                                <img class="slide-bd" src="${imgs[2]}" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+                                <img class="slide-main" src="${imgs[2]}" alt="${prod.name} — vue portée" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
                             </div>
                         </div>
                         <div class="carousel-dots-3" aria-hidden="true">
@@ -3648,6 +3794,8 @@
             [0, 1, 2].forEach(i => {
                 const big = document.getElementById(`sheet-img-${i}`);
                 big.src = imgs[i];
+                const bd = document.getElementById(`sheet-bd-${i}`);
+                if (bd) { bd.src = imgs[i]; bd.onerror = () => bd.removeAttribute("src"); }
                 big.alt = `${prod.name} — ${SLIDE_NAMES[i]}`;
                 big.onerror = () => { big.onerror = null; big.src = fb; };
 
@@ -3780,7 +3928,7 @@
         function computePromoDiscountAmount() {
             if (!appState.appliedPromo) return { amount: 0, promoObj: null };
             const found = appState.promoCodes.find(
-                p => p.code.toUpperCase() === appState.appliedPromo.toUpperCase() && p.active
+                p => p.code.toUpperCase() === appState.appliedPromo.toUpperCase() && p.active && !(p.maxUses && sdUses(p) >= p.maxUses)
             );
             if (!found) {
                 appState.appliedPromo = null;
@@ -3924,11 +4072,11 @@
                 return;
             }
 
-            const promo = appState.promoCodes.find(p => p.code.toUpperCase() === codeVal && p.active);
+            const promo = appState.promoCodes.find(p => p.code.toUpperCase() === codeVal && p.active && !(p.maxUses && sdUses(p) >= p.maxUses));
             if (!promo) {
                 hint.style.display = "block";
                 hint.style.color = "#DC2626";
-                hint.textContent = "Code promo invalide ou inactif";
+                hint.textContent = "Code promo invalide, inactif ou épuisé";
                 return;
             }
 
@@ -4177,6 +4325,10 @@ if (shipEl && showShippingLine) {
                 total
             };
 
+            if (promoObj && discountAmt > 0) sdBumpPromo(promoObj.code);
+            newOrder.uid = window.sdUid ? sdUid() : "";
+            newOrder.createdAt = Date.now();
+            if (window.saveSenDripDoc) saveSenDripDoc("orders", String(newOrder.id), newOrder);
             appState.orders.unshift(newOrder);
             persistAll();
             renderAdminAllTabs();
@@ -4236,14 +4388,17 @@ if (shipEl && showShippingLine) {
             document.getElementById("admin-auth-modal").classList.remove("open");
         };
 
-        window.verifyAdminPassword = function(event) {
+        window.verifyAdminPassword = async function(event) {
             event.preventDefault();
             const val = document.getElementById("admin-pwd-field").value;
-            if (val === ADMIN_SECRET) {
+            let ok = false;
+            try { await sdAuthApi.login(ADMIN_EMAIL, val); ok = true; } catch (e) {}
+            if (ok) {
                 appState.isAdminLoggedIn = true;
                 closeAdminPasswordModal();
                 openAdminView();
                 showToast("Bienvenue dans l'Espace Admin SenDrip");
+                sdLoadAdminData();
             } else {
                 document.getElementById("admin-pwd-error").style.display = "block";
             }
@@ -4286,6 +4441,7 @@ if (shipEl && showShippingLine) {
 
         window.logoutAdminPanel = function() {
             appState.isAdminLoggedIn = false;
+            if (window.sdAuthApi) sdAuthApi.logout();
             for (let i = sdNavHistory.length - 1; i >= 0; i--) {
                 if (sdNavHistory[i].view === "admin") sdNavHistory.splice(i, 1);
             }
@@ -4306,6 +4462,7 @@ if (shipEl && showShippingLine) {
             const ord = appState.orders.find(o => o.id === orderId);
             if (!ord) return;
             ord.status = newStatus;
+            if (window.saveSenDripDoc) saveSenDripDoc("orders", String(ord.id), ord);
             persistAll();
             renderAdminAllTabs();
             showToast(`Statut ${ord.number} : ${newStatus}`);
@@ -4313,6 +4470,7 @@ if (shipEl && showShippingLine) {
 
         window.removeAdminOrder = function(orderId) {
             appState.orders = appState.orders.filter(o => o.id !== orderId);
+            if (window.deleteSenDripDoc) deleteSenDripDoc("orders", String(orderId));
             persistAll();
             renderAdminAllTabs();
             showToast("Commande supprimée");
@@ -4364,8 +4522,8 @@ if (shipEl && showShippingLine) {
                 description,
                 isFeatured,
                 featuredRank: prev ? prev.featuredRank : 1,
-                rating: prev ? prev.rating : 4.8,
-                reviews: prev ? prev.reviews : 42,
+                rating: sdNum("admin-prod-rating", 0, 5, prev ? prev.rating : 4.8),
+                reviews: sdNum("admin-prod-reviews", 0, 1e6, prev ? prev.reviews : 42),
                 sizes: prev ? prev.sizes : (category === "accessoires" ? ["Unique"] : ["XS", "S", "M", "L", "XL"])
             };
 
@@ -4395,6 +4553,8 @@ if (shipEl && showShippingLine) {
             document.getElementById("admin-prod-img3").value = imgs[2];
             document.getElementById("admin-prod-desc").value = p.description;
             document.getElementById("admin-prod-featured").checked = Boolean(p.isFeatured);
+            document.getElementById("admin-prod-rating").value = p.rating ?? "";
+            document.getElementById("admin-prod-reviews").value = p.reviews ?? "";
             document.getElementById("admin-cancel-edit-btn").style.display = "inline-flex";
             document.getElementById("catalog-form-title").textContent = "Modifier l'article";
             document.getElementById("catalog-form-title").scrollIntoView({ behavior: "smooth" });
@@ -4475,7 +4635,9 @@ if (shipEl && showShippingLine) {
                 code,
                 percent,
                 productIds,
-                active: true
+                active: true,
+                maxUses: Math.max(0, Math.round(Number(document.getElementById("admin-promo-max").value) || 0)),
+                uses: 0
             });
 
             persistAll();
@@ -4568,11 +4730,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
                                     <span style="font-size: 12px; color: var(--ink-muted); margin-left: 6px;">${o.date}</span>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
-                                    <select class="sort-select" style="width: auto;" onchange="changeAdminOrderStatus('${o.id}', this.value)">
-                                        <option value="En attente" ${o.status === "En attente" ? "selected" : ""}>En attente</option>
-                                        <option value="En livraison" ${o.status === "En livraison" ? "selected" : ""}>En livraison</option>
-                                        <option value="Livré" ${o.status === "Livré" ? "selected" : ""}>Livré</option>
-                                    </select>
+                                    <select class="sort-select" style="width: auto;" onchange="changeAdminOrderStatus('${o.id}', this.value)">${[["En attente","En cours de traitement"],["Traité","Traité"],["En livraison","En livraison"],["Livré","Livré"]].map(([v, l]) => `<option value="${v}" ${o.status === v ? "selected" : ""}>${l}</option>`).join("")}</select>
                                     <button type="button" class="admin-mini-btn danger" onclick="removeAdminOrder('${o.id}')">×</button>
                                 </div>
                             </div>
@@ -4706,7 +4864,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
                                 </div>
                             </div>
                             <div style="font-size: 11.5px; color: var(--ink-slate);">
-                                Articles ciblés : <strong>${names.join(", ")}</strong>
+                                Articles ciblés : <strong>${names.join(", ")}</strong><br>Utilisations : <strong>${sdUses(pr)}${pr.maxUses ? " / " + pr.maxUses : " (illimité)"}</strong>${pr.maxUses && sdUses(pr) >= pr.maxUses ? " — épuisé" : ""}
                             </div>
                         </div>
                     `;
@@ -4732,9 +4890,303 @@ window.toggleCartShippingDisplay = function(isChecked) {
         refreshCartDrawer();
         updateHeaderBackButton();
     </script>
+<div id="sd-ov" class="sd-ov" onclick="sdCloseAll()"></div>
+<aside id="sd-menu" class="sd-side" aria-label="Menu">
+  <div class="sd-side-head"><span>Menu</span><button type="button" class="sd-x" onclick="sdCloseAll()" aria-label="Fermer">✕</button></div>
+  <nav class="sd-side-nav">
+    <button type="button" onclick="sdGo('all')">Tout le catalogue</button>
+    <button type="button" onclick="sdOpenPanel('favs')">Mes favoris</button>
+    <button type="button" onclick="sdOpenOrders()">Mes commandes</button>
+    <button type="button" id="sd-menu-acc" onclick="sdOpenAuth()">Se connecter / Créer un compte</button>
+    <button type="button" onclick="sdToSocial()">Nous contacter</button>
+  </nav>
+  <details><summary>À propos</summary><p>SenDrip réunit au même endroit les pièces streetwear que l'on trouve à Colobane et sur les marchés de Dakar. Commandez depuis chez vous, sans arnaque ni négociation, et soyez livré en moins de 24 h.</p></details>
+  <details><summary>FAQ</summary><p><b>Livraison ?</b> Moins de 24 h à Dakar.<br><b>Paiement ?</b> À la livraison, Wave ou Orange Money.<br><b>Taille ?</b> Échange gratuit sous 24 h.</p></details>
+  <div id="sd-menu-social" class="sd-social light"></div>
+</aside>
+<section id="sd-panel" class="sd-panel" aria-label="Recherche et favoris">
+  <div class="sd-panel-head"><input id="sd-q" type="search" placeholder="Rechercher un article…" oninput="sdRender()"><span id="sd-ptitle"></span><button type="button" class="sd-x" onclick="sdCloseAll()" aria-label="Fermer">✕</button></div>
+  <div id="sd-grid" class="products-grid"></div>
+  <p id="sd-empty"></p>
+  <div id="sd-orders"></div>
+</section>
+<button type="button" id="sd-scroll" class="sd-scroll hide" aria-label="Descendre en bas de la page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div id="sd-auth" class="sd-modal" role="dialog" aria-modal="true"><button type="button" class="sd-x" style="float:right" onclick="sdCloseAll()" aria-label="Fermer">✕</button><div id="sd-auth-body"></div></div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const norm = (t) => (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const esc = (t) => String(t || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const favs = window.sdFavs;
+  let user = null, mode = "search", tab = "login", profile = { name: "", phone: "", address: "" };
+  const ERR = {
+    "auth/invalid-credential": "Email ou mot de passe incorrect.",
+    "auth/invalid-email": "Adresse email invalide.",
+    "auth/email-already-in-use": "Cet email a déjà un compte.",
+    "auth/weak-password": "Mot de passe trop court (6 caractères minimum).",
+    "auth/network-request-failed": "Pas de connexion internet.",
+    "auth/too-many-requests": "Trop d'essais. Réessayez dans quelques minutes.",
+    "auth/operation-not-allowed": "Connexion indisponible pour le moment."
+  };
+  const IC = {
+    wa: '<path d="M3 21l1.6-4.8A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1L3 21z"/><path d="M9 9.5c0 3 2.5 5.500 5.500 5.500l1-1.500-2-1-.8.700a3.500 3.500 0 01-1.900-1.900l.7-.8-1-2L9 9.500z"/>',
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6"/>',
+    snapchat: '<path d="M12 3c-3 0-4.500 2.200-4.500 5v2c-.8.400-2.500.200-2.500 1 0 .8 1.800 1 2 1.600.2.700-1.500 2.700-2.700 3 .3.800 2 .8 3 1.200.5.600.6 1.700 1.500 1.700 1 0 1.600-.7 3.200-.7s2.200.7 3.200.7c.9 0 1-1.100 1.500-1.700 1-.4 2.700-.4 3-1.200-1.200-.3-2.900-2.300-2.700-3 .2-.6 2-.8 2-1.600 0-.8-1.700-.6-2.500-1V8c0-2.800-1.500-5-4.500-5z"/>',
+    tiktok: '<path d="M14 4v10.500a3.500 3.500 0 11-3.500-3.500M14 4c.4 2.600 2.200 4.200 5 4.400"/>'
+  };
+
+  const store = () => { try { localStorage.setItem("sd_favs", JSON.stringify(favs)); } catch (e) {} };
+  const saveProfile = () => { if (user && window.saveSenDripDoc) window.saveSenDripDoc("users", user.uid, { ...profile, favs }).catch(() => {}); };
+  const open = (...ids) => ids.forEach((i) => $(i).classList.add("open"));
+
+  /* Favoris : un clic sur le cœur n'ouvre pas la fiche produit */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".fav-btn");
+    if (!b) return;
+    e.stopPropagation(); e.preventDefault();
+    const id = b.dataset.fav, i = favs.indexOf(id);
+    i < 0 ? favs.push(id) : favs.splice(i, 1);
+    store(); saveProfile();
+    document.querySelectorAll('.fav-btn[data-fav="' + id + '"]').forEach((x) => x.classList.toggle("on", i < 0));
+    showToast(i < 0 ? "Ajouté aux favoris" : "Retiré des favoris");
+    if (mode === "favs" && $("sd-panel").classList.contains("open")) sdRender();
+  }, true);
+
+  window.sdCloseAll = () => ["sd-ov", "sd-menu", "sd-panel", "sd-auth"].forEach((i) => $(i).classList.remove("open"));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && sdCloseAll());
+  window.sdOpenMenu = () => { sdCloseAll(); open("sd-ov", "sd-menu"); };
+  window.sdGo = (r) => { sdCloseAll(); showCatalogView(r); };
+
+  window.sdOpenPanel = (m) => {
+    sdCloseAll(); mode = m; $("sd-orders").innerHTML = "";
+    $("sd-q").style.display = m === "search" ? "" : "none";
+    $("sd-ptitle").textContent = m === "favs" ? "Mes favoris" : "";
+    open("sd-panel"); sdRender();
+    if (m === "search") setTimeout(() => $("sd-q").focus(), 80);
+  };
+  window.sdRender = () => {
+    const q = norm($("sd-q").value), P = appState.products;
+    const list = mode === "favs" ? P.filter((p) => favs.includes(p.id))
+      : P.filter((p) => !q || norm(p.name + " " + p.category + " " + (RUBRIQUE_NAMES[p.category] || "")).includes(q));
+    $("sd-grid").innerHTML = list.map(createProductCardMarkup).join("");
+    bindProductCardsInteractions($("sd-grid"));
+    $("sd-empty").textContent = list.length ? "" : mode === "favs"
+      ? "Aucun favori pour l'instant. Touchez le cœur sur un article pour l'enregistrer." + (user ? "" : " Connectez-vous pour les retrouver sur tous vos appareils.")
+      : "Aucun résultat.";
+  };
+  $("sd-grid").addEventListener("click", (e) => {
+    if (e.target.closest(".product-card") && !e.target.closest(".fav-btn,.card-arrow-btn")) setTimeout(sdCloseAll, 0);
+  });
+
+  /* Compte client */
+  function drawAuth() {
+    const b = $("sd-auth-body"), su = tab === "signup";
+    if (user) {
+      b.innerHTML = `<h2>Mon compte</h2><p class="sd-sub">${esc(user.email)}</p>
+        <label>Nom complet<input id="sd-p-name" value="${esc(profile.name)}" autocomplete="name"></label>
+        <label>Téléphone<input id="sd-p-phone" type="tel" value="${esc(profile.phone)}" autocomplete="tel"></label>
+        <label>Adresse / quartier<input id="sd-p-addr" value="${esc(profile.address)}" autocomplete="street-address"></label>
+        <button type="button" class="btn-blue sd-wide" onclick="sdSaveProfile()">Enregistrer mes infos</button>
+        <button type="button" class="btn-outline sd-wide" onclick="sdOpenPanel('favs')">Mes favoris (${favs.length})</button>
+        <button type="button" class="btn-outline sd-wide" onclick="sdOpenOrders()">Mes commandes</button>
+        <button type="button" class="sd-link" onclick="sdAuthApi.logout();sdCloseAll()">Se déconnecter</button>`;
+      return;
+    }
+    b.innerHTML = `<h2>${su ? "Créer mon compte" : "Connexion"}</h2><p class="sd-sub">Retrouvez vos favoris et commandez plus vite.</p>
+      <form onsubmit="sdSubmitAuth(event)">
+      ${su ? '<label>Nom complet<input id="sd-a-name" required autocomplete="name"></label><label>Téléphone<input id="sd-a-phone" type="tel" required autocomplete="tel"></label>' : ""}
+      <label>Email<input id="sd-a-email" type="email" required autocomplete="email"></label>
+      <label>Mot de passe<input id="sd-a-pass" type="password" minlength="6" required autocomplete="${su ? "new-password" : "current-password"}"></label>
+      <p class="sd-err" id="sd-a-err"></p>
+      <button type="submit" class="btn-blue sd-wide">${su ? "Créer mon compte" : "Se connecter"}</button></form>
+      <button type="button" class="sd-link" onclick="sdTab('${su ? "login" : "signup"}')">${su ? "J'ai déjà un compte" : "Créer un compte"}</button>
+      ${su ? "" : '<button type="button" class="sd-link" onclick="sdForgot()">Mot de passe oublié ?</button>'}`;
+  }
+  window.sdOpenAuth = () => { sdCloseAll(); drawAuth(); open("sd-ov", "sd-auth"); };
+  window.sdTab = (t) => { tab = t; drawAuth(); };
+  const fail = (err) => { const el = $("sd-a-err"); if (el) el.textContent = ERR[err.code] || "Une erreur est survenue. Réessayez."; };
+  window.sdSubmitAuth = async (e) => {
+    e.preventDefault();
+    const em = $("sd-a-email").value.trim(), pw = $("sd-a-pass").value;
+    try {
+      if (tab === "signup") {
+        profile = { name: $("sd-a-name").value.trim(), phone: $("sd-a-phone").value.trim(), address: "" };
+        await sdAuthApi.signup(em, pw);
+      } else await sdAuthApi.login(em, pw);
+    } catch (err) { fail(err); }
+  };
+  window.sdForgot = async () => {
+    const em = $("sd-a-email").value.trim();
+    if (!em) return fail({ code: "auth/invalid-email" });
+    try { await sdAuthApi.reset(em); showToast("Email de réinitialisation envoyé"); } catch (err) { fail(err); }
+  };
+  window.sdSaveProfile = () => {
+    profile = { name: $("sd-p-name").value.trim(), phone: $("sd-p-phone").value.trim(), address: $("sd-p-addr").value.trim() };
+    saveProfile(); prefill(); showToast("Informations enregistrées");
+  };
+  function prefill() {
+    [["order-cust-name", profile.name], ["order-cust-phone", profile.phone], ["order-cust-address", profile.address]].forEach(([id, v]) => {
+      const el = $(id); if (el && v && !el.value) el.value = v;
+    });
+  }
+  window.sdOnAuth = async (u) => {
+    if (u && u.email === ADMIN_EMAIL) u = null;
+    user = u;
+    document.documentElement.classList.toggle("sd-logged", !!u);
+    if (u) {
+      try {
+        const r = await window.loadSenDripDoc("users", u.uid);
+        if (r) {
+          profile = { name: r.name || "", phone: r.phone || "", address: r.address || "" };
+          (r.favs || []).forEach((id) => favs.includes(id) || favs.push(id));
+          store();
+        }
+        saveProfile();
+      } catch (e) {}
+      prefill();
+      document.querySelectorAll(".fav-btn").forEach((b) => b.classList.toggle("on", favs.includes(b.dataset.fav)));
+    }
+    $("sd-menu-acc").textContent = u ? "Mon compte" : "Se connecter / Créer un compte";
+    if ($("sd-auth").classList.contains("open")) { drawAuth(); if (u) showToast("Connecté. Bienvenue !"); }
+  };
+  if (typeof window.openCartDrawer === "function") {
+    const oc = window.openCartDrawer;
+    window.openCartDrawer = function () { prefill(); return oc.apply(this, arguments); };
+  }
+
+  /* Réseaux sociaux + contact (réglables dans l'admin) */
+  window.renderSocial = () => {
+    const s = appState.social || {}, wa = appState.whatsappPhone;
+    const items = [
+      ["WhatsApp", wa ? `https://wa.me/${wa}?text=${encodeURIComponent("Bonjour SenDrip 👋, j'ai une question.")}` : "", "wa"],
+      ["Instagram", s.instagram, "instagram"], ["Snapchat", s.snapchat, "snapchat"], ["TikTok", s.tiktok, "tiktok"]];
+    const row = '<p class="sd-hint">Suivez-nous</p><div class="sd-social-row">' + items.map(([n, href, k]) => {
+      const ok = /^https?:\/\//i.test(href || "");
+      const attrs = ok ? `href="${href}" target="_blank" rel="noopener noreferrer"` : `href="#" class="off" onclick="event.preventDefault();showToast('Bientôt disponible')"`;
+      return `<a ${attrs} aria-label="${n}"><span class="sd-ic"><svg viewBox="0 0 24 24">${IC[k]}</svg></span><small>${n}</small></a>`;
+    }).join("") + "</div>";
+    const f = $("sd-social"); if (f) f.innerHTML = row;
+    const fc = $("sd-footer-contact"); if (fc) fc.innerHTML = wa ? `<p><button type="button" class="sd-contact-link" onclick="sdToSocial()">Contact</button> : <a href="tel:+${wa}">+${wa}</a></p>` : "";
+    const m = $("sd-menu-social"); if (m) m.innerHTML = row;
+  };
+  window.saveAdminSocial = () => {
+    ["instagram", "snapchat", "tiktok"].forEach((k) => {
+      let v = $("admin-social-" + k).value.trim();
+      if (v && !/^https?:\/\//i.test(v)) v = "https://" + v;
+      appState.social[k] = v;
+    });
+    persistAll(); renderSocial(); showToast("Réseaux enregistrés");
+  };
+  const rs = window.renderStoreViews;
+  window.renderStoreViews = function () { const r = rs.apply(this, arguments); renderSocial(); if (typeof openFromHash === "function") openFromHash(); return r; };
+  const oa = window.openAdminView;
+  window.openAdminView = function () {
+    const r = oa.apply(this, arguments);
+    ["instagram", "snapchat", "tiktok"].forEach((k) => { $("admin-social-" + k).value = appState.social[k] || ""; });
+    $("admin-shipping-dakar").value = appState.dakarShipping ?? 2500;
+    $("admin-shipping-outside").value = appState.outsideDakarShipping ?? 4000;
+    $("admin-show-shipping-cart").checked = !!appState.showShippingInCart;
+    return r;
+  };
+  window.sdToSocial = () => {
+    sdCloseAll();
+    const el = $("sd-social");
+    if (!el.offsetParent && typeof resetToHome === "function") resetToHome();
+    setTimeout(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("sd-flash"); void el.offsetWidth; el.classList.add("sd-flash");
+    }, 90);
+  };
+  const arrow = $("sd-scroll"), root = document.documentElement;
+  const atBottom = () => window.scrollY + window.innerHeight >= root.scrollHeight - 60;
+  const updArrow = () => {
+    const up = atBottom();
+    arrow.classList.toggle("hide", root.scrollHeight < window.innerHeight * 1.35);
+    arrow.classList.toggle("up", up);
+    arrow.setAttribute("aria-label", up ? "Remonter en haut de la page" : "Descendre en bas de la page");
+  };
+  arrow.addEventListener("click", () => window.scrollTo({ top: atBottom() ? 0 : root.scrollHeight, behavior: "smooth" }));
+  window.addEventListener("scroll", updArrow, { passive: true });
+  window.addEventListener("resize", updArrow);
+  if (window.ResizeObserver) new ResizeObserver(updArrow).observe(document.body);
+  updArrow();
+  setTimeout(() => root.classList.remove("sd-intro"), 3200);
+  /* Sécurité admin, commandes, promos, partage */
+  window.sdUid = () => (user ? user.uid : "");
+  window.sdLoadAdminData = async () => {
+    try {
+      const list = await window.loadSenDripCol("orders");
+      const legacy = (await window.loadSenDripDoc("sendrip", "etat_site") || {}).orders;
+      if (Array.isArray(legacy)) {
+        for (const o of legacy) if (!list.some((x) => x.id === String(o.id))) { await window.saveSenDripDoc("orders", String(o.id), { ...o, createdAt: o.createdAt || 0 }); list.push({ ...o, id: String(o.id) }); }
+        persistAll();
+      }
+      appState.orders = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderAdminAllTabs();
+    } catch (e) { showToast("Impossible de charger les commandes (règles Firebase ?)"); }
+  };
+  window.sdBumpPromo = async (code) => {
+    code = code.toUpperCase();
+    try {
+      const cur = await window.loadSenDripDoc("promoUses", code);
+      const n = ((cur && cur.n) || 0) + 1;
+      appState.promoUses = Object.assign(appState.promoUses || {}, { [code]: n });
+      await window.saveSenDripDoc("promoUses", code, { n });
+    } catch (e) {}
+  };
+  const sp = window.saveAdminProduct;
+  window.saveAdminProduct = function (e) {
+    const bad = [1, 2, 3].map((n) => $("admin-prod-img" + n).value.trim()).find((v) => /^https?:\/\/(www\.)?postimg\.cc\//i.test(v));
+    if (bad) { e.preventDefault(); showToast("Lien de page Postimages : utilisez le « Lien direct » (i.postimg.cc/…)"); return; }
+    return sp.apply(this, arguments);
+  };
+
+  const STEPS = ["En cours de traitement", "Traité", "En livraison", "Livré"];
+  const stepOf = (st) => Math.max(0, ["En attente", "Traité", "En livraison", "Livré"].indexOf(st));
+  const orderCard = (o) => {
+    const k = stepOf(o.status);
+    return `<div class="sd-ord"><div class="sd-ord-top"><b>${esc(o.number || o.id)}</b><span>${esc(o.date || "")}</span></div>
+      <div class="sd-steps">${STEPS.map((t, i) => `<div class="${i <= k ? "on" : ""}"><i></i><small>${t}</small></div>`).join("")}</div>
+      <ul>${(o.items || []).map((it) => `<li>${it.qty || 1} × ${esc(it.name)}${it.size ? " (" + esc(it.size) + ")" : ""}</li>`).join("")}</ul>
+      <p class="sd-ord-total">Total : ${formatFCFA(o.total || 0)}</p></div>`;
+  };
+  window.sdOpenOrders = async () => {
+    if (!user) { sdOpenAuth(); showToast("Connectez-vous pour voir vos commandes"); return; }
+    sdCloseAll(); mode = "orders";
+    $("sd-q").style.display = "none"; $("sd-ptitle").textContent = "Mes commandes";
+    $("sd-grid").innerHTML = ""; $("sd-orders").innerHTML = ""; $("sd-empty").textContent = "Chargement…";
+    open("sd-panel");
+    try {
+      const list = (await window.loadSenDripWhere("orders", "uid", user.uid)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      $("sd-empty").textContent = list.length ? "" : "Aucune commande pour l'instant.";
+      $("sd-orders").innerHTML = list.map(orderCard).join("");
+    } catch (e) { $("sd-empty").textContent = "Impossible de charger vos commandes. Réessayez."; }
+  };
+
+  window.sdShare = async () => {
+    const p = appState.activeProduct; if (!p) return;
+    const url = location.href.split("#")[0] + "#p=" + encodeURIComponent(p.id);
+    try { if (navigator.share) { await navigator.share({ title: p.name, text: `${p.name} — ${formatFCFA(p.price)} sur SenDrip`, url }); return; } }
+    catch (e) { if (e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); showToast("Lien copié"); } catch (e) { prompt("Copiez ce lien :", url); }
+  };
+  let hashDone = false;
+  const openFromHash = () => {
+    const m = location.hash.match(/^#p=(.+)$/);
+    if (hashDone || !m) return;
+    const id = decodeURIComponent(m[1]);
+    if (appState.products.some((p) => p.id === id)) { hashDone = true; openProductModal(id); }
+  };
+  renderSocial();
+  openFromHash();
+})();
+
+</script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-  import { getFirestore, collection, getDocs, getDoc, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  import { getFirestore, collection, getDocs, getDoc, setDoc, doc, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyBBQOenZHIEN5IVewKSjjOhcDtkfD1Kmv8",
@@ -4750,183 +5202,29 @@ window.toggleCartShippingDisplay = function(isChecked) {
   const db = getFirestore(app);
 
   window.saveSenDripDoc = async function(colName, docId, data) {
-    await setDoc(doc(db, colName, docId), data);
+    try { await setDoc(doc(db, colName, docId), JSON.parse(JSON.stringify(data))); }
+    catch (e) { console.error(e); if (typeof appState !== "undefined" && appState.isAdminLoggedIn) window.showToast("Enregistrement en ligne refusé : vérifiez les règles Firebase"); }
   };
+  window.deleteSenDripDoc = (c, i) => deleteDoc(doc(db, c, i)).catch(() => {});
+  window.loadSenDripCol = async (c) => (await getDocs(collection(db, c))).docs.map(d => ({ id: d.id, ...d.data() }));
+  window.loadSenDripWhere = async (c, f, v) => (await getDocs(query(collection(db, c), where(f, "==", v)))).docs.map(d => ({ id: d.id, ...d.data() }));
 
   window.loadSenDripDoc = async function(colName, docId) {
     const snap = await getDoc(doc(db, colName, docId));
     return snap.exists() ? snap.data() : null;
   };
 
+  const auth = getAuth(app);
+  window.sdAuthApi = {
+    login: (e, p) => signInWithEmailAndPassword(auth, e, p),
+    signup: (e, p) => createUserWithEmailAndPassword(auth, e, p),
+    reset: (e) => sendPasswordResetEmail(auth, e),
+    logout: () => signOut(auth)
+  };
+  onAuthStateChanged(auth, (u) => window.sdOnAuth && window.sdOnAuth(u));
   window.senDripFirebase = { app, db, collection, getDocs, getDoc, setDoc, doc };
   console.log("SenDrip Firestore prêt :", app.name);
   if (typeof syncFromFirestore === "function") syncFromFirestore();
-</script>
-<script>
-(function () {
-  const KEY = "sendrip_article_reviews_v1";
-  const loadData = () => JSON.parse(localStorage.getItem(KEY) || "{}");
-  const saveData = (d) => localStorage.setItem(KEY, JSON.stringify(d));
-  const norm = (s) => (s || "").toLowerCase().replace(/\s+/g, " ").trim();
-
-  function applyToStorefront() {
-    const data = loadData();
-    const entries = Object.entries(data).filter(([, v]) => v && (v.avis !== "" || v.note !== ""));
-    if (!entries.length) return;
-
-    entries.forEach(([title, val]) => {
-      const target = norm(title);
-      if (!target) return;
-
-      document.querySelectorAll("h2, h3, h4, strong, b, p, span, div").forEach((el) => {
-        if (el.closest("#admin_view")) return;
-        if (el.children.length > 0) return;
-        if (norm(el.textContent) !== target) return;
-
-        let card = el.parentElement;
-        for (let i = 0; i < 4 && card && card.tagName !== "BODY"; i++) {
-          const text = card.textContent || "";
-          if (/fcfa|avis|★|\/5/i.test(text)) break;
-          card = card.parentElement;
-        }
-        if (!card) return;
-
-        card.querySelectorAll("span, p, div, small").forEach((node) => {
-          if (node.children.length > 0) return;
-          const t = node.textContent || "";
-          if (val.note !== "" && /^\s*[0-5]([.,]\d)?(\s*\/\s*5)?\s*$/.test(t)) {
-            node.textContent = String(val.note).replace(".", ",");
-          }
-          if (val.avis !== "" && /\(\s*\d+\s*(avis)?\s*\)/i.test(t)) {
-            node.textContent = `(${val.avis} avis)`;
-          } else if (val.avis !== "" && /^\s*\d+\s*avis\s*$/i.test(t)) {
-            node.textContent = `${val.avis} avis`;
-          }
-        });
-      });
-    });
-  }
-
-  function enhanceAdmin() {
-    const data = loadData();
-
-    const addForm = document.querySelector("form") || document.body;
-    const priceBarInput = Array.from(addForm.querySelectorAll("input, label")).find(
-      (el) => /prix barré/i.test(el.textContent || "")
-    );
-    if (priceBarInput && !document.getElementById("sd-new-avis")) {
-      const parent = priceBarInput.closest("div")?.parentElement || priceBarInput.parentElement;
-      if (parent) {
-        const row = document.createElement("div");
-        row.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;";
-        row.innerHTML = `
-          <div>
-            <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Avis</label>
-            <input id="sd-new-avis" type="number" min="0" placeholder="Ex: 120" style="width:100%;padding:8px 10px;border:1px solid #d0d5dd;border-radius:8px;font-size:13px;">
-          </div>
-          <div>
-            <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Note (/5)</label>
-            <input id="sd-new-note" type="number" min="0" max="5" step="0.1" placeholder="Ex: 4.8" style="width:100%;padding:8px 10px;border:1px solid #d0d5dd;border-radius:8px;font-size:13px;">
-          </div>
-        `;
-        parent.insertAdjacentElement("afterend", row);
-
-        const formEl = row.closest("form");
-        if (formEl) {
-          formEl.addEventListener("submit", () => {
-            const nameInp = formEl.querySelector("input[type='text']");
-            const name = (nameInp?.value || "").trim();
-            const avis = document.getElementById("sd-new-avis")?.value || "";
-            const note = document.getElementById("sd-new-note")?.value || "";
-            if (name && (avis !== "" || note !== "")) {
-              const fresh = loadData();
-              fresh[name] = { avis, note };
-              saveData(fresh);
-              setTimeout(applyToStorefront, 100);
-            }
-          });
-        }
-      }
-    }
-
-    document.querySelectorAll("*").forEach((el) => {
-      if (
-        el.children.length === 0 &&
-        /stock\s*:/i.test(el.textContent || "") &&
-        !el.dataset.sdRatingDone
-      ) {
-        el.dataset.sdRatingDone = "1";
-        let card = el.parentElement;
-        for (let i = 0; i < 4 && card && !card.querySelector("strong, h3, h4, b"); i++) {
-          card = card.parentElement;
-        }
-        const title = (card?.querySelector("strong, h3, h4, b")?.textContent || "").trim();
-        if (!title) return;
-        const current = data[title] || { avis: "", note: "" };
-
-        const wrap = document.createElement("span");
-        wrap.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:12px;";
-        wrap.innerHTML = `
-          <span>Avis :</span>
-          <input type="number" min="0" value="${current.avis}" placeholder="0" style="width:54px;padding:2px 5px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px;">
-          <span>Note :</span>
-          <input type="number" min="0" max="5" step="0.1" value="${current.note}" placeholder="4.8" style="width:48px;padding:2px 5px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px;">
-        `;
-
-        const [avisInp, noteInp] = wrap.querySelectorAll("input");
-        const onChange = () => {
-          const fresh = loadData();
-          fresh[title] = { avis: avisInp.value, note: noteInp.value };
-          saveData(fresh);
-          applyToStorefront();
-        };
-        avisInp.addEventListener("input", onChange);
-        noteInp.addEventListener("input", onChange);
-        el.insertAdjacentElement("afterend", wrap);
-      }
-    });
-  }
-
-  let busy = false;
-  const run = () => {
-    if (busy) return;
-    busy = true;
-    enhanceAdmin();
-    applyToStorefront();
-    busy = false;
-  };
-
-  const obs = new MutationObserver(run);
-  document.addEventListener("DOMContentLoaded", () => {
-    run();
-    obs.observe(document.body, { childList: true, subtree: true });
-  });
-})();
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest("button, input[type='submit']");
-  if (!btn || !/enregistrer/i.test(btn.textContent || btn.value || "")) return;
-  setTimeout(() => {
-    try {
-      const raw = localStorage.getItem("sendrip_article_reviews_v1");
-      if (!raw) return;
-      const map = JSON.parse(raw);
-      document.querySelectorAll("*").forEach((el) => {
-        if (el.closest("#admin_view") || el.children.length > 0) return;
-        const t = (el.textContent || "").trim();
-        Object.entries(map).forEach(([prod, val]) => {
-          if (!prod || !val) return;
-          const card = el.closest("div, article, li, section");
-          if (!card || !new RegExp(prod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(card.textContent || "")) return;
-          if (val.note !== "" && /^★/.test(t) && /\(\s*\d+\s*\)/.test(t)) {
-            const n = String(val.note).replace(",", ".");
-            const a = val.avis !== "" ? val.avis : (t.match(/\(\s*(\d+)\s*\)/)?.[1] || "");
-            el.textContent = a ? `★ ${n} (${a})` : `★ ${n}`;
-          }
-        });
-      });
-    } catch (_) {}
-  }, 150);
-});
 </script>
 </body>
 </html>
