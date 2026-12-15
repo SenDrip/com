@@ -2199,16 +2199,25 @@
 .carousel-slide-3,.modal-slide-frame{position:relative;overflow:hidden;padding:0;background:var(--bg-white);contain:paint}
 .carousel-slide-3 img.slide-main,.modal-slide-frame img.slide-main{position:relative;z-index:1;transform:none}
 .carousel-slide-3 img.slide-bd,.modal-slide-frame img.slide-bd{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);object-fit:cover;filter:blur(18px) saturate(1.15);opacity:.55;transform:none;pointer-events:none}
-@keyframes sdGlow{from{opacity:0;transform:scale(.8) translateY(-40px)}to{opacity:1;transform:none}}
-@keyframes sdFade{from{opacity:0}to{opacity:1}}
-@keyframes sdRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.sd-intro #home-view-section::before{animation:sdGlow 1.6s cubic-bezier(.2,.7,.2,1) backwards}
-.sd-intro #home-view-section::after{animation:sdFade 2.2s ease .25s backwards}
-.sd-intro .hero-section>*{animation:sdRise .8s cubic-bezier(.2,.7,.2,1) backwards}
-.sd-intro .hero-section>:nth-child(2){animation-delay:.12s}
-.sd-intro .hero-section>:nth-child(3){animation-delay:.24s}
-.sd-intro .hero-section>:nth-child(4){animation-delay:.36s}
-.sd-intro .hero-section>:nth-child(5){animation-delay:.48s}
+#home-view-section::after{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 0;mask-position:50% 0;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.hero-title .w{display:inline-block}
+@keyframes sdBloom{0%{opacity:0;transform:scale(.2) translateY(-30px)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes sdDrift{0%,100%{transform:none}50%{transform:translateX(7%) scale(1.06)}}
+@keyframes sdRipple{from{-webkit-mask-size:0% 0%;mask-size:0% 0%}to{-webkit-mask-size:100% 100%;mask-size:100% 100%}}
+@keyframes sdWord{from{opacity:0;transform:translateY(.5em);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes sdPop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes sdRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes sdLogo{from{opacity:0;transform:scale(.45) rotate(-16deg)}to{opacity:1;transform:none}}
+.sd-intro #home-view-section::before{animation:sdBloom 2.1s cubic-bezier(.16,1,.3,1) .1s backwards,sdDrift 8s ease-in-out 2.2s 1}
+.sd-intro #home-view-section::after{animation:sdRipple 2.6s cubic-bezier(.2,.7,.2,1) .2s backwards}
+.sd-intro .logo-top{animation:sdLogo 1s cubic-bezier(.34,1.56,.64,1) backwards}
+.sd-intro .hero-pill{animation:sdPop .8s cubic-bezier(.34,1.56,.64,1) .15s backwards}
+.sd-intro .hero-title .w{animation:sdWord .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.5s + var(--i) * .1s)}
+.sd-intro .hero-section>:nth-child(n+3){animation:sdRise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.sd-intro .hero-section>:nth-child(3){animation-delay:1.6s}
+.sd-intro .hero-section>:nth-child(4){animation-delay:1.85s}
+.sd-intro .hero-section>:nth-child(5){animation-delay:2.05s}
+.sd-intro .hero-section>:nth-child(2){animation:none}
 @media(prefers-reduced-motion:reduce){.sd-intro *,.sd-intro *::before,.sd-intro *::after{animation:none!important}}
 .sd-share{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-soft);color:var(--ink-black);margin-left:auto;margin-right:8px;flex-shrink:0}
 .sd-ord{border:1px solid var(--border-light);border-radius:14px;padding:16px;margin-bottom:14px}
@@ -2226,6 +2235,22 @@
 .sd-ord ul{font-size:13px;color:var(--ink-slate);padding-left:18px}
 .sd-ord-total{font-weight:700;margin-top:8px;font-size:14px}
 #sd-orders{max-width:640px}
+.product-media-box,.carousel-slide-3,.modal-slide-frame{background:#fff}
+.carousel-slide-3 img.slide-main,.modal-slide-frame img.slide-main{object-fit:contain;mix-blend-mode:multiply;transform:none}
+.card-stock-row{margin-top:8px}
+.card-stock-row .card-stock-chip{position:static;display:inline-flex}
+@media(max-width:600px){
+ .header-inner{gap:4px;padding:0 10px}
+ .header-left-group{flex:1 1 auto;min-width:0}
+ .brand-anchor{min-width:0}
+ .brand-anchor span{font-size:25px!important;white-space:nowrap}
+ .logo-top{height:70px!important;margin-left:-8px!important}
+ .hdr-actions{gap:0;flex-shrink:0}
+ .hdr-ico{width:36px;height:36px}
+ .header-cart-btn{width:38px;height:38px}
+ .fav-btn{top:8px;right:8px;width:32px;height:32px}
+}
+@media(max-width:360px){.brand-anchor span{font-size:21px!important}.logo-top{height:60px!important}}
 </style>
 </head>
 <body>
@@ -2668,7 +2693,7 @@
     </div>
 
     <!-- =====================================================================
-         MODALE MOT DE PASSE ADMIN (Amadousouleymane216)
+         MODALE MOT DE PASSE ADMIN ()
          ===================================================================== -->
     <div id="admin-auth-modal" class="modal-overlay" onclick="if(event.target===this) closeAdminPasswordModal()">
         <div style="background: #FFFFFF; border-radius: 20px; max-width: 370px; width: 100%; padding: 26px 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.34); display: flex; flex-direction: column; gap: 14px;" role="dialog" aria-modal="true" aria-labelledby="admin-auth-heading">
@@ -2703,9 +2728,9 @@
                 <button type="button" class="modal-arrow prev" id="sheet-prev-arrow" aria-label="Image précédente">‹</button>
                 <button type="button" class="modal-arrow next" id="sheet-next-arrow" aria-label="Image suivante">›</button>
                 <div class="carousel-track-3" id="sheet-carousel-track">
-                    <div class="modal-slide-frame"><img class="slide-bd" id="sheet-bd-0" alt="" aria-hidden="true"><img class="slide-main" id="sheet-img-0" src="" alt=""></div>
-                    <div class="modal-slide-frame"><img class="slide-bd" id="sheet-bd-1" alt="" aria-hidden="true"><img class="slide-main" id="sheet-img-1" src="" alt=""></div>
-                    <div class="modal-slide-frame"><img class="slide-bd" id="sheet-bd-2" alt="" aria-hidden="true"><img class="slide-main" id="sheet-img-2" src="" alt=""></div>
+                    <div class="modal-slide-frame"><img class="slide-main" id="sheet-img-0" src="" alt=""></div>
+                    <div class="modal-slide-frame"><img class="slide-main" id="sheet-img-1" src="" alt=""></div>
+                    <div class="modal-slide-frame"><img class="slide-main" id="sheet-img-2" src="" alt=""></div>
                 </div>
                 <div class="carousel-dots-3">
                     <button type="button" class="carousel-dot-item active" aria-label="Vue 1"></button>
@@ -3567,23 +3592,16 @@
                 <article class="product-card" data-prod-id="${prod.id}">
                     <div class="product-media-box">
                         <button type="button" class="fav-btn ${sdIsFav(prod.id) ? 'on' : ''}" data-fav="${prod.id}" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.5 1.1 4.3 2.4l1.3 1.9 1.3-1.9c.8-1.3 2.300-2.400 4.300-2.400 3.700 0 5.500 3.900 4 7.300C19.500 16.400 12 21 12 21z"/></svg></button>
-                        <span class="card-stock-chip ${stockSpec.tierClass}">
-                            <span class="dot-6"></span>
-                            <span>${stockSpec.text}</span>
-                        </span>
                         <button type="button" class="card-arrow-btn prev" aria-label="Image précédente">‹</button>
                         <button type="button" class="card-arrow-btn next" aria-label="Image suivante">›</button>
                         <div class="carousel-track-3">
                             <div class="carousel-slide-3">
-                                <img class="slide-bd" src="${imgs[0]}" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
                                 <img class="slide-main" src="${imgs[0]}" alt="${prod.name} — vue face" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
                             </div>
                             <div class="carousel-slide-3">
-                                <img class="slide-bd" src="${imgs[1]}" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
                                 <img class="slide-main" src="${imgs[1]}" alt="${prod.name} — vue dos" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
                             </div>
                             <div class="carousel-slide-3">
-                                <img class="slide-bd" src="${imgs[2]}" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
                                 <img class="slide-main" src="${imgs[2]}" alt="${prod.name} — vue portée" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
                             </div>
                         </div>
@@ -3603,6 +3621,10 @@
                         <span class="card-price-current">${formatFCFA(prod.price)}</span>
                         <span class="card-price-old">${formatFCFA(prod.oldPrice)}</span>
                     </div>
+                    <div class="card-stock-row"><span class="card-stock-chip ${stockSpec.tierClass}">
+                            <span class="dot-6"></span>
+                            <span>${stockSpec.text}</span>
+                        </span></div>
                 </article>
             `;
         }
@@ -4371,7 +4393,7 @@ if (shipEl && showShippingLine) {
         };
 
         /* =================================================================
-           7. ESPACE ADMIN COMPLET (5 ONGLETS + MOT DE PASSE Amadousouleymane216)
+           7. ESPACE ADMIN COMPLET (5 ONGLETS +)
            ================================================================= */
         window.openAdminPasswordModal = function() {
             if (appState.isAdminLoggedIn) {
@@ -4392,7 +4414,8 @@ if (shipEl && showShippingLine) {
             event.preventDefault();
             const val = document.getElementById("admin-pwd-field").value;
             let ok = false;
-            try { await sdAuthApi.login(ADMIN_EMAIL, val); ok = true; } catch (e) {}
+            let code = "";
+            try { await sdAuthApi.login(ADMIN_EMAIL, val); ok = true; } catch (e) { code = e.code || String(e); }
             if (ok) {
                 appState.isAdminLoggedIn = true;
                 closeAdminPasswordModal();
@@ -4400,7 +4423,17 @@ if (shipEl && showShippingLine) {
                 showToast("Bienvenue dans l'Espace Admin SenDrip");
                 sdLoadAdminData();
             } else {
-                document.getElementById("admin-pwd-error").style.display = "block";
+                const MSG = {
+                    "auth/invalid-credential": "Mot de passe incorrect, ou compte admin pas encore créé dans Firebase.",
+                    "auth/operation-not-allowed": "Activez « Email/Mot de passe » dans Firebase > Authentication > Sign-in method.",
+                    "auth/unauthorized-domain": "Domaine non autorisé : ajoutez-le dans Firebase > Authentication > Settings.",
+                    "auth/operation-not-supported-in-this-environment": "Ouvrez le site par son adresse en ligne (pas depuis un fichier de l'ordinateur).",
+                    "auth/network-request-failed": "Pas de connexion internet.",
+                    "auth/too-many-requests": "Trop d'essais. Patientez quelques minutes."
+                };
+                const er = document.getElementById("admin-pwd-error");
+                er.textContent = MSG[code] || ("Connexion refusée (" + code + ")");
+                er.style.display = "block";
             }
         };
 
@@ -5111,7 +5144,9 @@ window.toggleCartShippingDisplay = function(isChecked) {
   window.addEventListener("resize", updArrow);
   if (window.ResizeObserver) new ResizeObserver(updArrow).observe(document.body);
   updArrow();
-  setTimeout(() => root.classList.remove("sd-intro"), 3200);
+  const ht = document.querySelector(".hero-title");
+  if (ht && !ht.querySelector(".w")) ht.innerHTML = ht.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
+  setTimeout(() => root.classList.remove("sd-intro"), 5600);
   /* Sécurité admin, commandes, promos, partage */
   window.sdUid = () => (user ? user.uid : "");
   window.sdLoadAdminData = async () => {
