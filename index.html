@@ -2251,6 +2251,12 @@
  .fav-btn{top:8px;right:8px;width:32px;height:32px}
 }
 @media(max-width:360px){.brand-anchor span{font-size:21px!important}.logo-top{height:60px!important}}
+.card-stock-row{margin:0 0 8px;min-height:24px}
+.card-stock-row .card-stock-chip{position:static;display:inline-flex;font-size:11.5px;padding:4px 10px}
+.sd-cart-hint{font-size:12.5px;color:var(--ink-slate);line-height:1.5;margin:0 0 14px}
+.sd-cart-hint button{color:var(--accent-blue);font-weight:600;text-decoration:underline}
+.sd-menu-note{display:block;font-size:12px;line-height:1.45;color:var(--ink-muted);padding:8px 2px 12px;border-bottom:1px solid var(--border-light)}
+.sd-logged .sd-cart-hint,.sd-logged .sd-menu-note{display:none}
 </style>
 </head>
 <body>
@@ -2933,6 +2939,7 @@
                 </div>
             </div>
 
+            <p class="sd-cart-hint">Pas besoin de compte pour commander. Avec un compte, retrouvez vos favoris et recevez des offres réservées aux membres. <button type="button" onclick="sdOpenAuth()">Se connecter</button></p>
             <!-- Formulaire livraison Dakar + Carte interactive Leaflet -->
             <form id="dakar-checkout-form" class="delivery-form" onsubmit="submitDakarOrder(event)">
                 <div class="field-group">
@@ -3590,6 +3597,10 @@
 
             return `
                 <article class="product-card" data-prod-id="${prod.id}">
+                    <div class="card-stock-row"><span class="card-stock-chip ${stockSpec.tierClass}">
+                            <span class="dot-6"></span>
+                            <span>${stockSpec.text}</span>
+                        </span></div>
                     <div class="product-media-box">
                         <button type="button" class="fav-btn ${sdIsFav(prod.id) ? 'on' : ''}" data-fav="${prod.id}" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.5 1.1 4.3 2.4l1.3 1.9 1.3-1.9c.8-1.3 2.300-2.400 4.300-2.400 3.700 0 5.500 3.900 4 7.300C19.500 16.400 12 21 12 21z"/></svg></button>
                         <button type="button" class="card-arrow-btn prev" aria-label="Image précédente">‹</button>
@@ -3621,10 +3632,6 @@
                         <span class="card-price-current">${formatFCFA(prod.price)}</span>
                         <span class="card-price-old">${formatFCFA(prod.oldPrice)}</span>
                     </div>
-                    <div class="card-stock-row"><span class="card-stock-chip ${stockSpec.tierClass}">
-                            <span class="dot-6"></span>
-                            <span>${stockSpec.text}</span>
-                        </span></div>
                 </article>
             `;
         }
@@ -4332,7 +4339,7 @@ if (shipEl && showShippingLine) {
 
             const orderNum = "SD-" + Math.floor(100000 + Math.random() * 900000);
             const newOrder = {
-                id: orderNum,
+                id: window.sdToken ? sdToken() : orderNum,
                 number: orderNum,
                 date: new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }),
                 customerName,
@@ -4350,7 +4357,7 @@ if (shipEl && showShippingLine) {
             if (promoObj && discountAmt > 0) sdBumpPromo(promoObj.code);
             newOrder.uid = window.sdUid ? sdUid() : "";
             newOrder.createdAt = Date.now();
-            if (window.saveSenDripDoc) saveSenDripDoc("orders", String(newOrder.id), newOrder);
+            if (window.sdSubmitOrderDoc) sdSubmitOrderDoc(newOrder);
             appState.orders.unshift(newOrder);
             persistAll();
             renderAdminAllTabs();
@@ -4931,6 +4938,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     <button type="button" onclick="sdOpenPanel('favs')">Mes favoris</button>
     <button type="button" onclick="sdOpenOrders()">Mes commandes</button>
     <button type="button" id="sd-menu-acc" onclick="sdOpenAuth()">Se connecter / Créer un compte</button>
+    <small class="sd-menu-note">Optionnel : gardez vos favoris sur tous vos appareils et recevez des offres de membres.</small>
     <button type="button" onclick="sdToSocial()">Nous contacter</button>
   </nav>
   <details><summary>À propos</summary><p>SenDrip réunit au même endroit les pièces streetwear que l'on trouve à Colobane et sur les marchés de Dakar. Commandez depuis chez vous, sans arnaque ni négociation, et soyez livré en moins de 24 h.</p></details>
@@ -4982,7 +4990,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     i < 0 ? favs.push(id) : favs.splice(i, 1);
     store(); saveProfile();
     document.querySelectorAll('.fav-btn[data-fav="' + id + '"]').forEach((x) => x.classList.toggle("on", i < 0));
-    showToast(i < 0 ? "Ajouté aux favoris" : "Retiré des favoris");
+    showToast(i < 0 ? (user || window.sdHinted ? "Ajouté aux favoris" : "Ajouté. Connectez-vous pour les garder partout.") : "Retiré des favoris"); window.sdHinted = true;
     if (mode === "favs" && $("sd-panel").classList.contains("open")) sdRender();
   }, true);
 
@@ -5019,16 +5027,15 @@ window.toggleCartShippingDisplay = function(isChecked) {
       b.innerHTML = `<h2>Mon compte</h2><p class="sd-sub">${esc(user.email)}</p>
         <label>Nom complet<input id="sd-p-name" value="${esc(profile.name)}" autocomplete="name"></label>
         <label>Téléphone<input id="sd-p-phone" type="tel" value="${esc(profile.phone)}" autocomplete="tel"></label>
-        <label>Adresse / quartier<input id="sd-p-addr" value="${esc(profile.address)}" autocomplete="street-address"></label>
         <button type="button" class="btn-blue sd-wide" onclick="sdSaveProfile()">Enregistrer mes infos</button>
         <button type="button" class="btn-outline sd-wide" onclick="sdOpenPanel('favs')">Mes favoris (${favs.length})</button>
         <button type="button" class="btn-outline sd-wide" onclick="sdOpenOrders()">Mes commandes</button>
         <button type="button" class="sd-link" onclick="sdAuthApi.logout();sdCloseAll()">Se déconnecter</button>`;
       return;
     }
-    b.innerHTML = `<h2>${su ? "Créer mon compte" : "Connexion"}</h2><p class="sd-sub">Retrouvez vos favoris et commandez plus vite.</p>
+    b.innerHTML = `<h2>${su ? "Créer mon compte" : "Connexion"}</h2><p class="sd-sub">Optionnel : retrouvez vos favoris partout et recevez des offres de membres.</p>
       <form onsubmit="sdSubmitAuth(event)">
-      ${su ? '<label>Nom complet<input id="sd-a-name" required autocomplete="name"></label><label>Téléphone<input id="sd-a-phone" type="tel" required autocomplete="tel"></label>' : ""}
+      
       <label>Email<input id="sd-a-email" type="email" required autocomplete="email"></label>
       <label>Mot de passe<input id="sd-a-pass" type="password" minlength="6" required autocomplete="${su ? "new-password" : "current-password"}"></label>
       <p class="sd-err" id="sd-a-err"></p>
@@ -5044,7 +5051,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     const em = $("sd-a-email").value.trim(), pw = $("sd-a-pass").value;
     try {
       if (tab === "signup") {
-        profile = { name: $("sd-a-name").value.trim(), phone: $("sd-a-phone").value.trim(), address: "" };
+        profile = { name: "", phone: "", address: "" };
         await sdAuthApi.signup(em, pw);
       } else await sdAuthApi.login(em, pw);
     } catch (err) { fail(err); }
@@ -5055,11 +5062,11 @@ window.toggleCartShippingDisplay = function(isChecked) {
     try { await sdAuthApi.reset(em); showToast("Email de réinitialisation envoyé"); } catch (err) { fail(err); }
   };
   window.sdSaveProfile = () => {
-    profile = { name: $("sd-p-name").value.trim(), phone: $("sd-p-phone").value.trim(), address: $("sd-p-addr").value.trim() };
+    profile = { name: $("sd-p-name").value.trim(), phone: $("sd-p-phone").value.trim(), address: profile.address || "" };
     saveProfile(); prefill(); showToast("Informations enregistrées");
   };
   function prefill() {
-    [["order-cust-name", profile.name], ["order-cust-phone", profile.phone], ["order-cust-address", profile.address]].forEach(([id, v]) => {
+    [["order-cust-name", profile.name], ["order-cust-phone", profile.phone]].forEach(([id, v]) => {
       const el = $(id); if (el && v && !el.value) el.value = v;
     });
   }
@@ -5186,15 +5193,33 @@ window.toggleCartShippingDisplay = function(isChecked) {
       <ul>${(o.items || []).map((it) => `<li>${it.qty || 1} × ${esc(it.name)}${it.size ? " (" + esc(it.size) + ")" : ""}</li>`).join("")}</ul>
       <p class="sd-ord-total">Total : ${formatFCFA(o.total || 0)}</p></div>`;
   };
+  const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } };
+  const setLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  window.sdToken = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2));
+  const flushPending = async () => {
+    const q = LS("sd_pending", "[]"), left = [];
+    for (const o of q) if (!(await window.saveSenDripDoc("orders", o.id, o))) left.push(o);
+    setLS("sd_pending", left);
+  };
+  window.sdSubmitOrderDoc = async (o) => {
+    o.uid = user ? user.uid : ""; o.createdAt = Date.now();
+    const ids = LS("sd_my_orders", "[]"); ids.unshift(o.id); setLS("sd_my_orders", ids.slice(0, 30));
+    if (user && (!profile.name || !profile.phone)) { profile.name = profile.name || o.customerName || ""; profile.phone = profile.phone || o.customerPhone || ""; saveProfile(); }
+    if (!(await window.saveSenDripDoc("orders", o.id, o))) { const q = LS("sd_pending", "[]"); q.push(o); setLS("sd_pending", q); }
+  };
+  setTimeout(() => { if (window.saveSenDripDoc) flushPending(); }, 4000);
   window.sdOpenOrders = async () => {
-    if (!user) { sdOpenAuth(); showToast("Connectez-vous pour voir vos commandes"); return; }
     sdCloseAll(); mode = "orders";
     $("sd-q").style.display = "none"; $("sd-ptitle").textContent = "Mes commandes";
     $("sd-grid").innerHTML = ""; $("sd-orders").innerHTML = ""; $("sd-empty").textContent = "Chargement…";
     open("sd-panel");
     try {
-      const list = (await window.loadSenDripWhere("orders", "uid", user.uid)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      $("sd-empty").textContent = list.length ? "" : "Aucune commande pour l'instant.";
+      await flushPending();
+      const byId = new Map();
+      await Promise.all(LS("sd_my_orders", "[]").map(async (id) => { try { const d = await window.loadSenDripDoc("orders", id); if (d) byId.set(id, { ...d, id }); } catch (e) {} }));
+      if (user) { try { (await window.loadSenDripWhere("orders", "uid", user.uid)).forEach((o) => byId.set(o.id, o)); } catch (e) {} }
+      const list = [...byId.values()].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      $("sd-empty").textContent = list.length ? "" : "Aucune commande sur cet appareil pour l'instant.";
       $("sd-orders").innerHTML = list.map(orderCard).join("");
     } catch (e) { $("sd-empty").textContent = "Impossible de charger vos commandes. Réessayez."; }
   };
@@ -5237,8 +5262,8 @@ window.toggleCartShippingDisplay = function(isChecked) {
   const db = getFirestore(app);
 
   window.saveSenDripDoc = async function(colName, docId, data) {
-    try { await setDoc(doc(db, colName, docId), JSON.parse(JSON.stringify(data))); }
-    catch (e) { console.error(e); if (typeof appState !== "undefined" && appState.isAdminLoggedIn) window.showToast("Enregistrement en ligne refusé : vérifiez les règles Firebase"); }
+    try { await setDoc(doc(db, colName, docId), JSON.parse(JSON.stringify(data))); return true; }
+    catch (e) { console.error(e); if (typeof appState !== "undefined" && appState.isAdminLoggedIn) window.showToast("Enregistrement en ligne refusé : vérifiez les règles Firebase");  return false; }
   };
   window.deleteSenDripDoc = (c, i) => deleteDoc(doc(db, c, i)).catch(() => {});
   window.loadSenDripCol = async (c) => (await getDocs(collection(db, c))).docs.map(d => ({ id: d.id, ...d.data() }));
