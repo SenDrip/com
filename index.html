@@ -2280,6 +2280,18 @@
 .card-add-btn{background:transparent;color:var(--accent-blue);border:1px solid rgba(15,61,145,.38);box-shadow:none;padding:8px 12px;font-weight:600;margin-top:8px}
 .card-add-btn:hover{background:rgba(15,61,145,.05)}
 .card-add-btn.on{background:transparent;border-color:rgba(15,61,145,.2)}
+.sd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.sd-chip{min-width:36px;height:32px;padding:0 9px;border:1px solid var(--border-light);border-radius:9px;background:#fff;font-weight:700;font-size:12.5px;color:var(--ink-black);transition:.15s}
+.sd-chip.on{background:var(--accent-blue);border-color:var(--accent-blue);color:#fff}
+.sd-chips.need .sd-chip{border-color:rgba(15,61,145,.45)}
+.sale-badge{position:absolute;top:8px;left:8px;z-index:7;width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:#3D2A00;background:radial-gradient(circle at 30% 25%,#FFF1B8,#F2C230 55%,#C99700);clip-path:polygon(50.0% 0.0%, 60.9% 9.4%, 75.0% 6.7%, 79.7% 20.3%, 93.3% 25.0%, 90.6% 39.1%, 100.0% 50.0%, 90.6% 60.9%, 93.3% 75.0%, 79.7% 79.7%, 75.0% 93.3%, 60.9% 90.6%, 50.0% 100.0%, 39.1% 90.6%, 25.0% 93.3%, 20.3% 79.7%, 6.7% 75.0%, 9.4% 60.9%, 0.0% 50.0%, 9.4% 39.1%, 6.7% 25.0%, 20.3% 20.3%, 25.0% 6.7%, 39.1% 9.4%)}
+.sale-pill{background:linear-gradient(135deg,#FFE9A0,#E8B923);color:#3D2A00;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;margin-left:8px}
+.sd-sale-list{max-height:260px;overflow-y:auto;border:1px solid var(--border-light);border-radius:12px;padding:6px 12px}
+.sd-sale-row{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13.5px;border-bottom:1px solid var(--border-light)}
+.sd-sale-row:last-child{border:0}
+.sd-sale-row span{flex:1}
+.sd-sale-row em{font-style:normal;font-weight:800;color:#B98500}
+@media(max-width:600px){.sale-badge{width:44px;height:44px;font-size:10.5px;top:6px;left:6px}}
 </style>
 </head>
 <body>
@@ -2416,6 +2428,10 @@
                                 <input type="number" id="admin-prod-price" class="field-input" placeholder="65000" min="500" step="500" required>
                             </div>
                             <div class="field-group">
+                                <label for="admin-prod-sale">Réduction % <span style="font-weight:500;color:var(--ink-muted)">(facultatif, pastille dorée)</span></label>
+                                <input type="number" id="admin-prod-sale" class="field-input" placeholder="Ex : 25" min="0" max="90" step="1">
+                            </div>
+                            <div class="field-group">
                                 <label for="admin-prod-old">Prix barré (FCFA) <span style="font-weight:500;color:var(--ink-muted)">(facultatif)</span></label>
                                 <input type="number" id="admin-prod-old" class="field-input" placeholder="Laisser vide s'il n'y a pas de réduction" min="0" step="500">
                             </div>
@@ -2479,6 +2495,7 @@
 
             <!-- ONGLET 4 : CODES PROMO (ZÉRO CODE PAR DÉFAUT) -->
             <div id="admin-tab-panel-promos" style="display: none;">
+                <div class="admin-panel-box" id="sd-sale-box" style="margin-bottom:16px"></div>
                 <div class="admin-two-cols">
                     <div class="admin-panel-box">
                         <h2>Créer un code promo ciblé</h2>
@@ -2542,6 +2559,19 @@
     <input type="checkbox" id="admin-show-shipping-cart" onchange="toggleCartShippingDisplay(this.checked)">
     <span>Afficher la livraison dans le panier</span>
 </label>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border-light); padding-top: 16px;">
+                        <h2 style="font-size: 15px;">Message de livraison (fiche produit et panier)</h2>
+                        <p style="font-size: 12.5px; color: var(--ink-slate); margin-bottom: 10px;">Heure de Dakar. Avant l'heure limite : « Commandez avant 18h00 (dans 2 h) — votre message ». Après : seulement le second message.</p>
+                        <label for="admin-deliv-cutoff" style="font-size:12px;font-weight:600">Heure limite de commande</label>
+                        <input type="time" id="admin-deliv-cutoff" class="field-input" style="margin-bottom:8px">
+                        <label for="admin-deliv-today" style="font-size:12px;font-weight:600">Message avant l'heure limite</label>
+                        <input id="admin-deliv-today" class="field-input" style="margin-bottom:8px">
+                        <label for="admin-deliv-later" style="font-size:12px;font-weight:600">Message après l'heure limite</label>
+                        <input id="admin-deliv-later" class="field-input" style="margin-bottom:8px">
+                        <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:10px"><input type="checkbox" id="admin-deliv-count"> Afficher le compte à rebours (« dans 2 h »)</label>
+                        <button type="button" class="btn-blue" style="width: 100%; padding: 12px; font-size: 13.5px;" onclick="saveAdminDelivery()">Enregistrer le message de livraison</button>
                     </div>
 
                     <div style="border-top: 1px solid var(--border-light); padding-top: 16px;">
@@ -2797,6 +2827,7 @@
                 <div class="modal-price-line">
                     <span id="sheet-price-main" class="modal-price-main">65 000 FCFA</span>
                     <span id="sheet-price-old" class="modal-price-strike">98 000 FCFA</span>
+                    <span id="sheet-sale" class="sale-pill" style="display:none"></span>
                 </div>
 
                 <div class="dakar-time-anchor">
@@ -3318,15 +3349,24 @@
             return `Un article a été livré à ${zone} ${timeAgo}`;
         }
 
-        const sdExtra = () => JSON.parse(JSON.stringify({ dakarShipping: appState.dakarShipping, outsideDakarShipping: appState.outsideDakarShipping, showShippingInCart: appState.showShippingInCart, social: appState.social }));
+        const sdExtra = () => JSON.parse(JSON.stringify({ dakarShipping: appState.dakarShipping, outsideDakarShipping: appState.outsideDakarShipping, showShippingInCart: appState.showShippingInCart, social: appState.social, delivery: appState.delivery }));
         window.sdFavs = (() => { try { return JSON.parse(localStorage.getItem("sd_favs") || "[]"); } catch (e) { return []; } })();
         window.sdIsFav = (id) => window.sdFavs.includes(id);
+        window.sdApplySale = (p) => {
+            if (p.salePct > 0) {
+                if (p.basePrice === undefined) { p.basePrice = p.price; p.baseOld = p.oldPrice || 0; }
+                p.price = Math.max(100, Math.round(p.basePrice * (1 - p.salePct / 100) / 100) * 100);
+                p.oldPrice = p.basePrice;
+            } else if (p.basePrice !== undefined) {
+                p.price = p.basePrice; p.oldPrice = p.baseOld || 0; delete p.basePrice; delete p.baseOld; p.salePct = 0;
+            }
+        };
         window.sdInCart = (id) => appState.cart.some(i => i.id === id);
         window.sdSizeUI = (it, idx) => {
             const p = appState.products.find(x => x.id === it.id) || {};
             const sz = Array.isArray(p.sizes) ? p.sizes : [];
             if (it.size === "Unique" || sz.length < 2) return it.size === "Unique" ? "Taille unique" : "Taille : <strong>" + it.size + "</strong>";
-            return `Taille : <select class="sd-size-sel ${it.auto ? "need" : ""}" onchange="sdCartSize(${idx}, this.value)">${it.auto ? '<option value="" selected disabled>Choisir…</option>' : ""}${sz.map(z => `<option ${!it.auto && z === it.size ? "selected" : ""}>${z}</option>`).join("")}</select>${it.auto ? '<div class="sd-size-need">Choisissez votre taille</div>' : ""}`;
+            return `Taille :<div class="sd-chips ${it.auto ? "need" : ""}">${sz.map(z => `<button type="button" class="sd-chip ${!it.auto && z === it.size ? "on" : ""}" onclick="sdCartSize(${idx}, '${z}')">${z}</button>`).join("")}</div>${it.auto ? '<div class="sd-size-need">Choisissez votre taille</div>' : ""}`;
         };
         window.sdCartSize = (idx, size) => {
             const it = appState.cart[idx]; if (!it || !size) return;
@@ -3639,6 +3679,7 @@
                             <span>${stockSpec.text}</span>
                         </span></div>
                     <div class="product-media-box">
+                        ${Number(prod.salePct) > 0 ? `<span class="sale-badge">-${prod.salePct}%</span>` : ""}
                         <button type="button" class="fav-btn ${sdIsFav(prod.id) ? 'on' : ''}" data-fav="${prod.id}" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.5 1.1 4.3 2.4l1.3 1.9 1.3-1.9c.8-1.3 2.300-2.400 4.300-2.400 3.700 0 5.500 3.900 4 7.300C19.500 16.400 12 21 12 21z"/></svg></button>
                         <button type="button" class="card-arrow-btn prev" aria-label="Image précédente">‹</button>
                         <button type="button" class="card-arrow-btn next" aria-label="Image suivante">›</button>
@@ -3880,6 +3921,9 @@
             const hasOld = Number(prod.oldPrice) > Number(prod.price);
             document.getElementById("sheet-price-old").textContent = hasOld ? formatFCFA(prod.oldPrice) : "";
             document.getElementById("sheet-price-old").style.display = hasOld ? "" : "none";
+            const spill = document.getElementById("sheet-sale");
+            spill.textContent = prod.salePct > 0 ? "-" + prod.salePct + "%" : "";
+            spill.style.display = prod.salePct > 0 ? "" : "none";
             document.getElementById("sheet-prod-desc").textContent = prod.description;
             document.getElementById("sheet-dakar-activity-label").textContent = appState.randomDakarMessage;
 
@@ -4231,7 +4275,7 @@ if (shipEl && showShippingLine) {
                         <div style="flex: 1;">
                             <div style="font-size: 13px; font-weight: 600;">${it.name}</div>
                             <div style="font-size: 12px; color: var(--ink-slate); margin-top: 2px;">
-                                ${sdSizeUI(it, idx)} • ${formatFCFA(it.price)}
+                                ${sdSizeUI(it, idx)}<div style="margin-top:4px;font-weight:600;color:var(--ink-black)">${formatFCFA(it.price)}</div>
                             </div>
                             <div class="qty-stepper">
                                 <button type="button" class="step-btn" onclick="changeCartItemQty(${idx}, -1)" aria-label="Moins">−</button>
@@ -4603,6 +4647,8 @@ if (shipEl && showShippingLine) {
                 sizes: prev ? prev.sizes : (category === "accessoires" ? ["Unique"] : ["XS", "S", "M", "L", "XL"])
             };
 
+            record.salePct = Math.round(sdNum("admin-prod-sale", 0, 90, 0));
+            sdApplySale(record);
             const idx = appState.products.findIndex(p => p.id === prodId);
             if (idx >= 0) appState.products[idx] = record;
             else appState.products.unshift(record);
@@ -4622,8 +4668,9 @@ if (shipEl && showShippingLine) {
             document.getElementById("admin-prod-name").value = p.name;
             document.getElementById("admin-prod-cat").value = p.category;
             document.getElementById("admin-prod-stock").value = p.stock;
-            document.getElementById("admin-prod-price").value = p.price;
-            document.getElementById("admin-prod-old").value = p.oldPrice || "";
+            document.getElementById("admin-prod-price").value = p.basePrice !== undefined ? p.basePrice : p.price;
+            document.getElementById("admin-prod-sale").value = p.salePct || "";
+            document.getElementById("admin-prod-old").value = (p.basePrice !== undefined ? p.baseOld : p.oldPrice) || "";
             document.getElementById("admin-prod-img1").value = imgs[0];
             document.getElementById("admin-prod-img2").value = imgs[1];
             document.getElementById("admin-prod-img3").value = imgs[2];
@@ -5160,7 +5207,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     persistAll(); renderSocial(); showToast("Réseaux enregistrés");
   };
   const rs = window.renderStoreViews;
-  window.renderStoreViews = function () { const r = rs.apply(this, arguments); renderSocial(); if (typeof openFromHash === "function") openFromHash(); return r; };
+  window.renderStoreViews = function () { const r = rs.apply(this, arguments); renderSocial(); if (typeof updateDakarTimeAnchors === "function") updateDakarTimeAnchors(); if (typeof openFromHash === "function") openFromHash(); return r; };
   const oa = window.openAdminView;
   window.openAdminView = function () {
     const r = oa.apply(this, arguments);
@@ -5168,6 +5215,9 @@ window.toggleCartShippingDisplay = function(isChecked) {
     $("admin-shipping-dakar").value = appState.dakarShipping ?? 2500;
     $("admin-shipping-outside").value = appState.outsideDakarShipping ?? 4000;
     $("admin-show-shipping-cart").checked = !!appState.showShippingInCart;
+    const dv = DV();
+    $("admin-deliv-cutoff").value = dv.cutoff; $("admin-deliv-today").value = dv.today; $("admin-deliv-later").value = dv.later; $("admin-deliv-count").checked = !!dv.countdown;
+    sdRenderSaleBox();
     return r;
   };
   window.sdToSocial = () => {
@@ -5315,13 +5365,49 @@ window.toggleCartShippingDisplay = function(isChecked) {
       if (bad) {
         if (e && e.preventDefault) e.preventDefault();
         showToast("Choisissez la taille : " + bad.name);
-        const el = document.querySelector(".sd-size-sel.need");
+        const el = document.querySelector(".sd-chips.need");
         if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.focus(); }
         return;
       }
       return f.apply(this, arguments);
     };
   });
+  const DV = () => Object.assign({ cutoff: "18:00", today: "Livré aujourd'hui chez vous à Dakar", later: "Livré demain chez vous à Dakar", countdown: true }, appState.delivery || {});
+  window.getDynamicDakarScheduleHTML = function () {
+    const d = DV(), [h, m] = String(d.cutoff || "18:00").split(":").map(Number);
+    const now = new Date(), left = h * 60 + (m || 0) - (now.getUTCHours() * 60 + now.getUTCMinutes());
+    if (left > 0) {
+      const t = left >= 60 ? Math.floor(left / 60) + " h" + (left % 60 ? " " + String(left % 60).padStart(2, "0") : "") : left + " min";
+      return `Commandez avant ${String(h).padStart(2, "0")}h${String(m || 0).padStart(2, "0")}${d.countdown ? ` (dans <strong>${t}</strong>)` : ""} — <strong>${esc(d.today)}</strong>`;
+    }
+    return `<strong>${esc(d.later)}</strong>`;
+  };
+  window.saveAdminDelivery = () => {
+    appState.delivery = { cutoff: $("admin-deliv-cutoff").value || "18:00", today: $("admin-deliv-today").value.trim() || DV().today, later: $("admin-deliv-later").value.trim() || DV().later, countdown: $("admin-deliv-count").checked };
+    persistAll(); updateDakarTimeAnchors(); showToast("Message de livraison enregistré");
+  };
+  window.sdRenderSaleBox = () => {
+    const box = $("sd-sale-box"); if (!box) return;
+    const keep = new Set([...box.querySelectorAll("input[type=checkbox]:checked")].map((i) => i.value));
+    const pv = ($("sd-sale-pct") || {}).value || "";
+    box.innerHTML = `<h2>Réductions sur des articles (pastille dorée)</h2>
+      <p style="font-size:12.5px;color:var(--ink-slate);margin:0 0 12px;line-height:1.45">Choisissez un pourcentage, cochez les articles, puis appliquez. Le prix baisse sur tout le site et une pastille dorée « -25% » apparaît. Aucun code n'est nécessaire.</p>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap"><input type="number" id="sd-sale-pct" class="field-input" style="width:100px" min="1" max="90" placeholder="Ex : 25" value="${pv}"><b>%</b>
+        <button type="button" class="btn-blue" style="padding:10px 14px;font-size:13px" onclick="sdApplySaleBox(true)">Appliquer aux articles cochés</button>
+        <button type="button" class="btn-outline" style="padding:10px 14px;font-size:13px" onclick="sdApplySaleBox(false)">Retirer des articles cochés</button></div>
+      <div class="sd-sale-list">${appState.products.map((p) => `<label class="sd-sale-row"><input type="checkbox" value="${p.id}" ${keep.has(p.id) ? "checked" : ""}><span>${esc(p.name)}</span><em>${p.salePct > 0 ? "-" + p.salePct + "%" : ""}</em></label>`).join("")}</div>`;
+  };
+  window.sdApplySaleBox = (on) => {
+    const ids = [...document.querySelectorAll("#sd-sale-box input[type=checkbox]:checked")].map((i) => i.value);
+    const pct = Math.round(Number($("sd-sale-pct").value));
+    if (!ids.length) { showToast("Cochez au moins un article"); return; }
+    if (on && !(pct >= 1 && pct <= 90)) { showToast("Entrez un pourcentage entre 1 et 90"); return; }
+    appState.products.forEach((p) => { if (ids.includes(p.id)) { p.salePct = on ? pct : 0; sdApplySale(p); } });
+    persistAll(); renderStoreViews(); sdRenderSaleBox();
+    showToast(on ? "Réduction de " + pct + "% appliquée" : "Réduction retirée");
+  };
+  const rat = window.renderAdminAllTabs;
+  window.renderAdminAllTabs = function () { const r = rat.apply(this, arguments); sdRenderSaleBox(); return r; };
   window.sdShare = async () => {
     const p = appState.activeProduct; if (!p) return;
     const url = location.href.split("#")[0] + "#p=" + encodeURIComponent(p.id);
@@ -5337,6 +5423,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     if (appState.products.some((p) => p.id === id)) { hashDone = true; openProductModal(id); }
   };
   renderSocial();
+  updateDakarTimeAnchors();
   openFromHash();
 })();
 
