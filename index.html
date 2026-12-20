@@ -2208,16 +2208,32 @@
 @keyframes sdPop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
 @keyframes sdRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes sdLogo{from{opacity:0;transform:scale(.45) rotate(-16deg)}to{opacity:1;transform:none}}
-.sd-intro #home-view-section::before{animation:sdBloom 2.7s cubic-bezier(.16,1,.3,1) .1s backwards,sdDrift 9s ease-in-out 2.8s 1}
-.sd-intro #home-view-section::after{animation:sdRipple 3.3s cubic-bezier(.2,.7,.2,1) .2s backwards}
-.sd-intro .logo-top{animation:sdLogo 1.3s cubic-bezier(.34,1.56,.64,1) backwards}
-.sd-intro .hero-pill{animation:sdPop 1s cubic-bezier(.34,1.56,.64,1) .25s backwards}
-.sd-intro .hero-title .w{animation:sdWord 1.1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.65s + var(--i) * .14s)}
-.sd-intro .hero-section>:nth-child(n+3){animation:sdRise .8s cubic-bezier(.2,.7,.2,1) backwards}
-.sd-intro .hero-section>:nth-child(3){animation-delay:2.1s}
-.sd-intro .hero-section>:nth-child(4){animation-delay:2.4s}
-.sd-intro .hero-section>:nth-child(5){animation-delay:2.6s}
+.sd-intro #home-view-section::before{animation:sdBloom 1.5s cubic-bezier(.16,1,.3,1) 1.25s backwards,sdDrift 9s ease-in-out 3s 1}
+.sd-intro #home-view-section::after{animation:sdRipple 1.7s cubic-bezier(.2,.7,.2,1) 1.3s backwards}
+.sd-intro .logo-top{animation:sdLogo .9s cubic-bezier(.34,1.56,.64,1) 1.35s backwards}
+.sd-intro .hero-pill{animation:sdPop .7s cubic-bezier(.34,1.56,.64,1) 1.5s backwards}
+.sd-intro .hero-title .w{animation:sdWord .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(1.6s + var(--i) * .07s)}
+.sd-intro .hero-section>:nth-child(n+3){animation:sdRise .6s cubic-bezier(.2,.7,.2,1) backwards}
+.sd-intro .hero-section>:nth-child(3){animation-delay:2s}
+.sd-intro .hero-section>:nth-child(4){animation-delay:2.15s}
+.sd-intro .hero-section>:nth-child(5){animation-delay:2.3s}
 .sd-intro .hero-section>:nth-child(2){animation:none}
+html.sd-intro{overflow:hidden}
+#sd-splash{display:none}
+.sd-intro #sd-splash{display:flex;position:fixed;inset:0;z-index:9999;background:#fff;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 24px 60px -14px rgba(15,61,145,.3);animation:sdCurtain .85s cubic-bezier(.76,0,.2,1) 1.25s forwards}
+.sd-sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;isolation:isolate}
+.sd-sp-in::before{content:"";position:absolute;z-index:-1;width:340px;height:340px;top:50%;left:50%;margin:-190px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(15,61,145,.22),rgba(15,61,145,0) 68%);animation:sdBloom 1.4s cubic-bezier(.16,1,.3,1) backwards}
+.sd-sp-logo{width:130px;height:auto;animation:sdLogo 1s cubic-bezier(.34,1.56,.64,1) .05s backwards}
+.sd-sp-word{font-family:"Syne",sans-serif;font-weight:600;font-size:32px;color:#0A0A0A;animation:sdTrack 1s cubic-bezier(.2,.8,.2,1) .3s backwards}
+.sd-sp-bar{display:flex;width:150px;height:3px;margin-top:10px;border-radius:3px;overflow:hidden}
+.sd-sp-bar i{flex:1;transform-origin:left;animation:sdBar .5s cubic-bezier(.2,.8,.2,1) backwards}
+.sd-sp-bar i:nth-child(1){background:#00853F;animation-delay:.55s}
+.sd-sp-bar i:nth-child(2){background:#FDEF42;animation-delay:.7s}
+.sd-sp-bar i:nth-child(3){background:#E31B23;animation-delay:.85s}
+@keyframes sdCurtain{from{transform:none;border-radius:0}to{transform:translateY(-104%);border-radius:0 0 50% 50% / 0 0 18vh 18vh}}
+@keyframes sdTrack{from{opacity:0;letter-spacing:.4em;filter:blur(6px)}to{opacity:1;letter-spacing:-.01em;filter:blur(0)}}
+@keyframes sdBar{from{transform:scaleX(0)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.sd-intro #sd-splash{display:none}html.sd-intro{overflow:auto}}
 @media(prefers-reduced-motion:reduce){.sd-intro *,.sd-intro *::before,.sd-intro *::after{animation:none!important}}
 .sd-share{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-soft);color:var(--ink-black);margin-left:auto;margin-right:8px;flex-shrink:0}
 .sd-ord{border:1px solid var(--border-light);border-radius:14px;padding:16px;margin-bottom:14px}
@@ -2306,9 +2322,18 @@
 .payment-methods-grid .pay-choice-btn{flex:1}
 .logo-avis,.logo-footer,.footer-brand,.reviews-signature-section>span{cursor:pointer}
 textarea.field-input{resize:vertical;font:inherit}
+.sd-stats{width:min(520px,94vw)}
+.sd-st-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sd-st{border:1px solid var(--border-light);border-radius:12px;padding:10px 12px}
+.sd-st b{display:block;font-size:19px;letter-spacing:-.02em}
+.sd-st small{color:var(--ink-slate);font-size:11.5px}
+.sd-notif-btn{display:block;width:100%;margin-bottom:14px;padding:11px 14px;border:1px solid rgba(15,61,145,.3);border-radius:12px;color:var(--accent-blue);font-weight:600;font-size:13px;background:rgba(15,61,145,.04)}
 </style>
+<link rel="preload" as="image" href="1logo-s.png.png">
+<script>try{if(sessionStorage.getItem("sd_intro")){document.documentElement.classList.remove("sd-intro")}else{sessionStorage.setItem("sd_intro","1")}}catch(e){}</script>
 </head>
 <body>
+<div id="sd-splash" aria-hidden="true"><div class="sd-sp-in"><img src="1logo-s.png.png" alt="" class="sd-sp-logo"><div class="sd-sp-word">SenDrip</div><div class="sd-sp-bar"><i></i><i></i><i></i></div></div></div>
 
     <!-- CONTENEUR PRINCIPAL DE LA BOUTIQUE -->
     <div id="app-viewport">
@@ -2376,6 +2401,7 @@ textarea.field-input{resize:vertical;font:inherit}
                     </p>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn-blue" style="padding: 9px 14px; font-size: 13px;" onclick="sdOpenStats()">Résumé du mois</button>
                     <button type="button" class="btn-outline" style="padding: 9px 14px; font-size: 13px;" onclick="exitAdminPanel()">
                         ← Retour boutique
                     </button>
@@ -5064,6 +5090,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
   <div id="sd-orders"></div>
 </section>
 <button type="button" id="sd-scroll" class="sd-scroll hide" aria-label="Descendre en bas de la page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div id="sd-stats" class="sd-modal sd-stats" role="dialog" aria-modal="true"><button type="button" class="sd-x" style="float:right" onclick="sdCloseAll()" aria-label="Fermer">✕</button><div id="sd-stats-body"></div></div>
 <div id="sd-auth" class="sd-modal" role="dialog" aria-modal="true"><button type="button" class="sd-x" style="float:right" onclick="sdCloseAll()" aria-label="Fermer">✕</button><div id="sd-auth-body"></div></div>
 
 <script>
@@ -5100,18 +5127,20 @@ window.toggleCartShippingDisplay = function(isChecked) {
     e.stopPropagation(); e.preventDefault();
     const id = b.dataset.fav, i = favs.indexOf(id);
     i < 0 ? favs.push(id) : favs.splice(i, 1);
+    if (i < 0 && window.sdTrack) sdTrack("favs");
     store(); saveProfile();
     document.querySelectorAll('.fav-btn[data-fav="' + id + '"]').forEach((x) => x.classList.toggle("on", i < 0));
     showToast(i < 0 ? (user || window.sdHinted ? "Ajouté aux favoris" : "Ajouté. Connectez-vous pour les garder partout.") : "Retiré des favoris"); window.sdHinted = true;
     if (mode === "favs" && $("sd-panel").classList.contains("open")) sdRender();
   }, true);
 
-  window.sdCloseAll = () => ["sd-ov", "sd-menu", "sd-panel", "sd-auth"].forEach((i) => $(i).classList.remove("open"));
+  window.sdCloseAll = () => ["sd-ov", "sd-menu", "sd-panel", "sd-auth", "sd-stats"].forEach((i) => $(i).classList.remove("open"));
   document.addEventListener("keydown", (e) => e.key === "Escape" && sdCloseAll());
   window.sdOpenMenu = () => { sdCloseAll(); open("sd-ov", "sd-menu"); };
   window.sdGo = (r) => { sdCloseAll(); showCatalogView(r); };
 
   window.sdOpenPanel = (m) => {
+    if (m === "search" && window.sdTrack) sdTrack("searches");
     sdCloseAll(); mode = m; $("sd-orders").innerHTML = "";
     $("sd-q").style.display = m === "search" ? "" : "none";
     $("sd-ptitle").textContent = m === "favs" ? "Mes favoris" : "";
@@ -5277,10 +5306,11 @@ window.toggleCartShippingDisplay = function(isChecked) {
   updArrow();
   const ht = document.querySelector(".hero-title");
   if (ht && !ht.querySelector(".w")) ht.innerHTML = ht.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
-  setTimeout(() => root.classList.remove("sd-intro"), 6400);
+  setTimeout(() => root.classList.remove("sd-intro"), 4600);
   /* Sécurité admin, commandes, promos, partage */
   window.sdUid = () => (user ? user.uid : "");
   window.sdLoadAdminData = async () => {
+    try { localStorage.setItem("sd_admin", "1"); } catch (e) {}
     try {
       const list = await window.loadSenDripCol("orders");
       const legacy = (await window.loadSenDripDoc("sendrip", "etat_site") || {}).orders;
@@ -5290,6 +5320,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
       }
       appState.orders = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderAdminAllTabs();
+      sdStartAdminWatch();
     } catch (e) { showToast("Impossible de charger les commandes (règles Firebase ?)"); }
   };
   window.sdBumpPromo = async (code) => {
@@ -5326,6 +5357,8 @@ window.toggleCartShippingDisplay = function(isChecked) {
     setLS("sd_pending", left);
   };
   window.sdSubmitOrderDoc = async (o) => {
+    try { if (!sessionStorage.getItem("sd_s_order")) { sessionStorage.setItem("sd_s_order", "1"); sdTrack("orderSessions"); } } catch (e) {}
+    watchOne(o.id);
     o.uid = user ? user.uid : ""; o.createdAt = Date.now();
     const ids = LS("sd_my_orders", "[]"); ids.unshift(o.id); setLS("sd_my_orders", ids.slice(0, 30));
     if (user && (!profile.name || !profile.phone)) { profile.name = profile.name || o.customerName || ""; profile.phone = profile.phone || o.customerPhone || ""; saveProfile(); }
@@ -5344,19 +5377,23 @@ window.toggleCartShippingDisplay = function(isChecked) {
       if (user) { try { (await window.loadSenDripWhere("orders", "uid", user.uid)).forEach((o) => byId.set(o.id, o)); } catch (e) {} }
       const list = [...byId.values()].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       $("sd-empty").textContent = list.length ? "" : "Aucune commande sur cet appareil pour l'instant.";
-      $("sd-orders").innerHTML = list.map(orderCard).join("");
+      $("sd-orders").innerHTML = notifPrompt() + list.map(orderCard).join("");
     } catch (e) { $("sd-empty").textContent = "Impossible de charger vos commandes. Réessayez."; }
   };
 
   let doneTimer;
   window.sdHideDone = () => { $("sd-done").classList.remove("show"); clearTimeout(doneTimer); };
+  window.sdBanner = (t, sub, label, fn) => {
+    $("sd-done-t").textContent = t;
+    const d = $("sd-done"); d.querySelector("small").textContent = sub;
+    const b = d.querySelector("button:not(.sd-done-x)"); b.textContent = label; b.onclick = fn;
+    d.classList.add("show"); clearTimeout(doneTimer); doneTimer = setTimeout(sdHideDone, 25000);
+  };
   window.sdOrderDone = (num) => {
     const pm = $("product-detail-modal");
     if (pm && pm.classList.contains("open")) closeProductModal();
     if (typeof resetToHome === "function") resetToHome();
-    $("sd-done-t").textContent = "Commande " + num + " enregistrée";
-    $("sd-done").classList.add("show");
-    clearTimeout(doneTimer); doneTimer = setTimeout(sdHideDone, 25000);
+    sdBanner("Commande " + num + " enregistrée", "Suivez-la à tout moment", "Voir ma commande", sdShowOrder);
   };
   window.sdShowOrder = () => {
     sdHideDone(); sdOpenMenu();
@@ -5478,6 +5515,107 @@ window.toggleCartShippingDisplay = function(isChecked) {
     if (!l || l.closest("#adminView")) return;
     e.preventDefault(); sdGoHomeReload();
   });
+  /* Statistiques, notifications */
+  const canNotify = "Notification" in window;
+  const registerSW = () => { if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {}); };
+  registerSW();
+  window.sdTrack = (k) => { try { if (localStorage.getItem("sd_admin")) return; } catch (e) {} if (window.sdStat) sdStat(k); };
+  const onceS = (key, fn) => { try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {} fn(); };
+  setTimeout(() => {
+    onceS("sd_s_visit", () => sdTrack("visits"));
+    const mk = new Date().toISOString().slice(0, 7);
+    try { if (!localStorage.getItem("sd_m_" + mk)) { localStorage.setItem("sd_m_" + mk, "1"); sdTrack("visitors"); } } catch (e) {}
+  }, 2500);
+  const opm = window.openProductModal;
+  window.openProductModal = function () { sdTrack("views"); return opm.apply(this, arguments); };
+  const aic = window.addItemToCart;
+  window.addItemToCart = function () { sdTrack("adds"); onceS("sd_s_cart", () => sdTrack("cartSessions")); return aic.apply(this, arguments); };
+  document.addEventListener("click", (e) => { if (e.target.closest('a[href*="wa.me"]')) sdTrack("waClicks"); }, true);
+
+  const notify = async (title, body, hash) => {
+    try {
+      if (!canNotify || Notification.permission !== "granted") return;
+      const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+      const opts = { body, icon: "1logo-s.png.png", data: { hash }, tag: title };
+      if (reg) reg.showNotification(title, opts); else new Notification(title, opts);
+    } catch (e) {}
+  };
+  window.sdEnableNotifs = async () => {
+    if (!canNotify) { showToast("Sur iPhone, ajoutez d'abord le site à l'écran d'accueil."); return; }
+    const r = await Notification.requestPermission();
+    showToast(r === "granted" ? "Notifications activées" : "Notifications refusées");
+    if (r === "granted") registerSW();
+    document.querySelectorAll(".sd-notif-btn").forEach((b) => b.remove());
+  };
+  const notifPrompt = () => (canNotify && Notification.permission === "default" ? '<button type="button" class="sd-notif-btn" onclick="sdEnableNotifs()">Activer les notifications pour suivre vos commandes</button>' : "");
+  const STATUS_TXT = { "En attente": "en cours de traitement", "Traité": "traitée", "En livraison": "en livraison", "Livré": "livrée" };
+  const watched = new Set();
+  const watchOne = (id) => {
+    if (watched.has(id) || !window.sdWatchDoc) return;
+    watched.add(id);
+    const key = "sd_st_" + id;
+    window.sdWatchDoc("orders", id, (o) => {
+      const prev = localStorage.getItem(key); localStorage.setItem(key, o.status);
+      if (prev && prev !== o.status) {
+        const msg = "Votre commande " + (o.number || "") + " est " + (STATUS_TXT[o.status] || o.status);
+        sdBanner("Mise à jour de votre commande", msg, "Voir", sdOpenOrders);
+        notify("SenDrip", msg, "#orders");
+      }
+    });
+  };
+  let tries = 0;
+  const startWatch = () => { if (window.sdWatchDoc) LS("sd_my_orders", "[]").slice(0, 5).forEach(watchOne); else if (tries++ < 10) setTimeout(startWatch, 1000); };
+  setTimeout(startWatch, 2000);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.hash === "#orders") sdOpenOrders(); });
+  if (location.hash === "#orders") setTimeout(() => sdOpenOrders(), 900);
+
+  let unsubAdmin = null;
+  const beep = () => { try { const C = new (window.AudioContext || window.webkitAudioContext)(), o = C.createOscillator(), g = C.createGain(); o.connect(g); g.connect(C.destination); o.frequency.value = 880; g.gain.setValueAtTime(.15, C.currentTime); g.gain.exponentialRampToValueAtTime(.001, C.currentTime + .5); o.start(); o.stop(C.currentTime + .5); } catch (e) {} };
+  window.sdStartAdminWatch = () => {
+    if (unsubAdmin || !window.sdWatchCol) return;
+    let first = true; const known = new Set(appState.orders.map((o) => String(o.id)));
+    unsubAdmin = window.sdWatchCol("orders", (snap) => {
+      if (first) { first = false; snap.docs.forEach((d) => known.add(d.id)); return; }
+      snap.docChanges().forEach((ch) => {
+        if (ch.type !== "added" || known.has(ch.doc.id)) return;
+        known.add(ch.doc.id);
+        const o = { ...ch.doc.data(), id: ch.doc.id };
+        appState.orders.unshift(o); renderAdminAllTabs(); beep();
+        showToast("Nouvelle commande " + (o.number || "") + " · " + formatFCFA(o.total || 0));
+        notify("Nouvelle commande " + (o.number || ""), (o.customerName || "Client") + " · " + formatFCFA(o.total || 0), "");
+      });
+    });
+  };
+  const lap = window.logoutAdminPanel;
+  window.logoutAdminPanel = function () { if (unsubAdmin) { unsubAdmin(); unsubAdmin = null; } return lap.apply(this, arguments); };
+
+  const monthLabel = (k) => { const [y, m] = k.split("-"); return new Date(Date.UTC(+y, +m - 1, 1)).toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }); };
+  window.sdOpenStats = async (mk) => {
+    const now = new Date(), keys = [...Array(6)].map((_, i) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)).toISOString().slice(0, 7));
+    mk = mk || keys[0];
+    sdCloseAll(); open("sd-ov", "sd-stats");
+    const body = $("sd-stats-body"); body.innerHTML = '<p class="sd-sub">Chargement…</p>';
+    let st = {}, err = false;
+    try { st = (await window.loadSenDripDoc("stats", mk)) || {}; } catch (e) { err = true; }
+    const g = (k) => Number(st[k]) || 0;
+    const ords = appState.orders.filter((o) => o.createdAt && new Date(o.createdAt).toISOString().slice(0, 7) === mk);
+    const rev = ords.reduce((a, o) => a + (Number(o.total) || 0), 0);
+    const aband = Math.max(0, g("cartSessions") - g("orderSessions"));
+    const inter = g("views") + g("adds") + g("favs") + g("searches") + g("shares") + g("waClicks");
+    const pct = (a, b) => (b ? (Math.round(a * 1000 / b) / 10) + " %" : "–");
+    const prod = {}; ords.forEach((o) => (o.items || []).forEach((it) => { prod[it.name] = (prod[it.name] || 0) + (Number(it.qty) || 1); }));
+    const top = Object.entries(prod).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const rows = [["Visites", g("visits")], ["Visiteurs uniques", g("visitors")], ["Interactions", inter], ["Fiches produit vues", g("views")], ["Articles ajoutés au panier", g("adds")], ["Paniers non validés", aband], ["Commandes", ords.length], ["Chiffre d'affaires (articles)", formatFCFA(rev)], ["Panier moyen", ords.length ? formatFCFA(Math.round(rev / ords.length)) : "–"], ["Taux de conversion", pct(ords.length, g("visits"))], ["Favoris ajoutés", g("favs")], ["Recherches", g("searches")], ["Partages", g("shares")], ["Clics WhatsApp", g("waClicks")]];
+    window.sdStatsText = "Résumé SenDrip — " + monthLabel(mk) + "\n" + rows.map(([k, v]) => k + " : " + v).join("\n") + (top.length ? "\nArticles les plus commandés : " + top.map(([n, q]) => n + " (" + q + ")").join(", ") : "");
+    body.innerHTML = `<h2>Résumé du mois</h2>
+      <select class="sort-select" style="margin:8px 0 12px" onchange="sdOpenStats(this.value)">${keys.map((k) => `<option value="${k}" ${k === mk ? "selected" : ""}>${monthLabel(k)}</option>`).join("")}</select>
+      ${err ? '<p class="sd-err">Statistiques indisponibles (règles Firebase à mettre à jour).</p>' : ""}
+      <div class="sd-st-grid">${rows.map(([k, v]) => `<div class="sd-st"><b>${v}</b><small>${k}</small></div>`).join("")}</div>
+      ${top.length ? `<p class="sd-sub" style="margin-top:12px"><b>Plus commandés :</b> ${top.map(([n, q]) => esc(n) + " (" + q + ")").join(", ")}</p>` : ""}
+      <p class="sd-sub">Le comptage des visites démarre avec cette version du site. Les commandes viennent de tes vraies commandes.</p>
+      <button type="button" class="btn-blue sd-wide" onclick="navigator.clipboard.writeText(sdStatsText).then(() => showToast('Résumé copié'))">Copier le résumé</button>
+      <button type="button" class="btn-outline sd-wide" onclick="sdEnableNotifs()">Activer les notifications de commande</button>`;
+  };
   window.sdShare = async () => {
     const p = appState.activeProduct; if (!p) return;
     const url = location.href.split("#")[0] + "#p=" + encodeURIComponent(p.id);
@@ -5502,7 +5640,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
   import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-  import { getFirestore, collection, getDocs, getDoc, setDoc, doc, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+  import { getFirestore, collection, getDocs, getDoc, setDoc, doc, deleteDoc, query, where, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyBBQOenZHIEN5IVewKSjjOhcDtkfD1Kmv8",
@@ -5521,6 +5659,9 @@ window.toggleCartShippingDisplay = function(isChecked) {
     try { await setDoc(doc(db, colName, docId), JSON.parse(JSON.stringify(data))); return true; }
     catch (e) { console.error(e); if (typeof appState !== "undefined" && appState.isAdminLoggedIn) window.showToast("Enregistrement en ligne refusé : vérifiez les règles Firebase");  return false; }
   };
+  window.sdStat = (k) => { try { const m = new Date().toISOString().slice(0, 7); setDoc(doc(db, "stats", m), { [k]: increment(1) }, { merge: true }).catch(() => {}); } catch (e) {} };
+  window.sdWatchDoc = (c, i, cb) => onSnapshot(doc(db, c, i), (d) => { if (d.exists()) cb({ ...d.data(), id: d.id }); }, () => {});
+  window.sdWatchCol = (c, cb) => onSnapshot(collection(db, c), cb, () => {});
   window.deleteSenDripDoc = (c, i) => deleteDoc(doc(db, c, i)).catch(() => {});
   window.loadSenDripCol = async (c) => (await getDocs(collection(db, c))).docs.map(d => ({ id: d.id, ...d.data() }));
   window.loadSenDripWhere = async (c, f, v) => (await getDocs(query(collection(db, c), where(f, "==", v)))).docs.map(d => ({ id: d.id, ...d.data() }));
