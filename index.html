@@ -2257,6 +2257,29 @@
 .sd-cart-hint button{color:var(--accent-blue);font-weight:600;text-decoration:underline}
 .sd-menu-note{display:block;font-size:12px;line-height:1.45;color:var(--ink-muted);padding:8px 2px 12px;border-bottom:1px solid var(--border-light)}
 .sd-logged .sd-cart-hint,.sd-logged .sd-menu-note{display:none}
+.sd-ord-ship{font-size:12.5px;color:var(--ink-slate);margin-top:2px}
+.sd-done{position:fixed;left:50%;bottom:78px;z-index:215;width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;background:#0A0A0A;color:#fff;box-shadow:0 18px 40px -12px rgba(10,10,10,.55);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1)}
+.sd-done.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.sd-done>div{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px}
+.sd-done small{color:#A1A1AA;font-size:11.5px}
+.sd-done-ok{width:26px;height:26px;border-radius:50%;background:var(--status-dot);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.sd-done>button:not(.sd-done-x){background:#fff;color:#0A0A0A;font-weight:700;font-size:13px;padding:9px 12px;border-radius:10px;white-space:nowrap}
+.sd-done-x{color:#A1A1AA;width:28px;height:28px;font-size:13px}
+.sd-side-nav>button.sd-hl{background:rgba(15,61,145,.09);color:var(--accent-blue);border-radius:10px;padding-left:12px;animation:sdHl 1.1s ease 3}
+@keyframes sdHl{0%,100%{box-shadow:0 0 0 0 rgba(15,61,145,.35)}50%{box-shadow:0 0 0 6px rgba(15,61,145,0)}}
+.card-add-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--accent-blue);color:#fff;font-size:13px;font-weight:700;border:1px solid var(--accent-blue);box-shadow:0 6px 16px -8px rgba(15,61,145,.7);transition:background .2s,color .2s,transform .12s}
+.card-add-btn:active{transform:scale(.97)}
+.card-add-btn svg.ic-plus{width:15px;height:15px}
+.card-add-btn .ic-check{display:none;width:18px;height:18px;border-radius:50%;background:#16A34A;color:#fff;align-items:center;justify-content:center}
+.card-add-btn.on{background:rgba(15,61,145,.08);color:var(--accent-blue);border-color:rgba(15,61,145,.28);box-shadow:none}
+.card-add-btn.on .ic-plus{display:none}
+.card-add-btn.on .ic-check{display:inline-flex}
+.sd-size-sel{margin-left:4px;padding:3px 6px;border:1px solid var(--border-light);border-radius:8px;font:inherit;font-weight:700;background:#fff}
+.sd-size-sel.need{border-color:var(--accent-blue);box-shadow:0 0 0 3px rgba(15,61,145,.12)}
+.sd-size-need{color:var(--accent-blue);font-size:11.5px;font-weight:600;margin-top:3px}
+.card-add-btn{background:transparent;color:var(--accent-blue);border:1px solid rgba(15,61,145,.38);box-shadow:none;padding:8px 12px;font-weight:600;margin-top:8px}
+.card-add-btn:hover{background:rgba(15,61,145,.05)}
+.card-add-btn.on{background:transparent;border-color:rgba(15,61,145,.2)}
 </style>
 </head>
 <body>
@@ -2393,8 +2416,8 @@
                                 <input type="number" id="admin-prod-price" class="field-input" placeholder="65000" min="500" step="500" required>
                             </div>
                             <div class="field-group">
-                                <label for="admin-prod-old">Prix barré (FCFA) *</label>
-                                <input type="number" id="admin-prod-old" class="field-input" placeholder="95000" min="1000" step="500" required>
+                                <label for="admin-prod-old">Prix barré (FCFA) <span style="font-weight:500;color:var(--ink-muted)">(facultatif)</span></label>
+                                <input type="number" id="admin-prod-old" class="field-input" placeholder="Laisser vide s'il n'y a pas de réduction" min="0" step="500">
                             </div>
                             <p class="span-2" style="font-size:12px;color:var(--ink-slate)">Collez le <strong>lien direct</strong> de chaque image (il finit par .jpg, .png ou .webp). Sur Postimages : choisissez « Lien direct ». Les photos ne sont ni compressées ni rognées par le site.</p>
                             <div class="field-group span-2">
@@ -2930,11 +2953,11 @@
                     <span id="cart-promo-discount-val">-0 FCFA</span>
                 </div>
                 <div class="cart-total-row">
-                    <span>Livraison Dakar</span>
+                    <span>Livraison Dakar <small style="color:var(--ink-muted);font-weight:500">(payée au livreur)</small></span>
                     <span id="cart-shipping-val" style="font-weight: 600; color: var(--ink-black);">2 500 FCFA</span>
                 </div>
                 <div class="cart-grand-total">
-                    <span style="font-size: 14px;">Total à régler</span>
+                    <span style="font-size: 14px;">Total articles</span>
                     <span id="cart-grand-total-val" style="font-size: 19px;">0 FCFA</span>
                 </div>
             </div>
@@ -2953,8 +2976,9 @@
                 </div>
 
                 <div class="field-group">
-                    <label for="order-cust-quarter">Quartier de Dakar *</label>
-                    <select id="order-cust-quarter" class="field-input" onchange="refreshCartDrawer()" required>
+                    <label for="order-cust-quarter">Quartier de Dakar <span style="font-weight:500;color:var(--ink-muted)">(facultatif)</span></label>
+                    <select id="order-cust-quarter" class="field-input" onchange="refreshCartDrawer()">
+                        <option value="">Non précisé</option>
                         <option value="Mermoz">Mermoz</option>
                         <option value="Point E">Point E</option>
                         <option value="Almadies">Almadies</option>
@@ -2971,8 +2995,8 @@
                 </div>
 
                 <div class="field-group">
-                    <label for="order-cust-address">Repère précis *</label>
-                    <input type="text" id="order-cust-address" class="field-input" placeholder="Ex : Près de la station Total, immeuble blanc" required>
+                    <label for="order-cust-address">Repère précis <span style="font-weight:500;color:var(--ink-muted)">(facultatif)</span></label>
+                    <input type="text" id="order-cust-address" class="field-input" placeholder="Ex : Près de la station Total, immeuble blanc">
 
                     <div class="gps-buttons-grid">
                         <button type="button" id="btn-my-gps" class="gps-btn" onclick="locateUserOnDakar()">
@@ -3297,6 +3321,19 @@
         const sdExtra = () => JSON.parse(JSON.stringify({ dakarShipping: appState.dakarShipping, outsideDakarShipping: appState.outsideDakarShipping, showShippingInCart: appState.showShippingInCart, social: appState.social }));
         window.sdFavs = (() => { try { return JSON.parse(localStorage.getItem("sd_favs") || "[]"); } catch (e) { return []; } })();
         window.sdIsFav = (id) => window.sdFavs.includes(id);
+        window.sdInCart = (id) => appState.cart.some(i => i.id === id);
+        window.sdSizeUI = (it, idx) => {
+            const p = appState.products.find(x => x.id === it.id) || {};
+            const sz = Array.isArray(p.sizes) ? p.sizes : [];
+            if (it.size === "Unique" || sz.length < 2) return it.size === "Unique" ? "Taille unique" : "Taille : <strong>" + it.size + "</strong>";
+            return `Taille : <select class="sd-size-sel ${it.auto ? "need" : ""}" onchange="sdCartSize(${idx}, this.value)">${it.auto ? '<option value="" selected disabled>Choisir…</option>' : ""}${sz.map(z => `<option ${!it.auto && z === it.size ? "selected" : ""}>${z}</option>`).join("")}</select>${it.auto ? '<div class="sd-size-need">Choisissez votre taille</div>' : ""}`;
+        };
+        window.sdCartSize = (idx, size) => {
+            const it = appState.cart[idx]; if (!it || !size) return;
+            const dup = appState.cart.find((x, i) => i !== idx && x.id === it.id && x.size === size);
+            if (dup) { dup.qty += it.qty; dup.auto = false; appState.cart.splice(idx, 1); } else { it.size = size; it.auto = false; }
+            refreshCartDrawer();
+        };
         const sdUses = (p) => ((appState.promoUses || {})[p.code.toUpperCase()] || 0);
         const sdNum = (id, min, max, fb) => { const v = document.getElementById(id).value; return v === "" ? fb : Math.min(max, Math.max(min, Number(v))); };
         let appState = {
@@ -3623,15 +3660,11 @@
                         </div>
                     </div>
                     <h3 class="card-title">${prod.name}</h3>
-                    <div class="card-rating-line">
-                        <span style="color: #F59E0B;">★</span>
-                        <strong style="color: var(--ink-black);">${Number(prod.rating || 4.8).toFixed(1)}</strong>
-                        <span>(${prod.reviews || 85})</span>
-                    </div>
                     <div class="card-price-line">
                         <span class="card-price-current">${formatFCFA(prod.price)}</span>
-                        <span class="card-price-old">${formatFCFA(prod.oldPrice)}</span>
+                        ${Number(prod.oldPrice) > Number(prod.price) ? `<span class="card-price-old">${formatFCFA(prod.oldPrice)}</span>` : ""}
                     </div>
+                <button type="button" class="card-add-btn ${sdInCart(prod.id) ? 'on' : ''}" data-add="${prod.id}"><svg class="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="ic-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span class="lbl">${sdInCart(prod.id) ? 'Ajouté' : 'Ajouter'}</span></button>
                 </article>
             `;
         }
@@ -3844,7 +3877,9 @@
             document.getElementById("sheet-stock-label").textContent = stockSpec.text;
 
             document.getElementById("sheet-price-main").textContent = formatFCFA(prod.price);
-            document.getElementById("sheet-price-old").textContent = formatFCFA(prod.oldPrice);
+            const hasOld = Number(prod.oldPrice) > Number(prod.price);
+            document.getElementById("sheet-price-old").textContent = hasOld ? formatFCFA(prod.oldPrice) : "";
+            document.getElementById("sheet-price-old").style.display = hasOld ? "" : "none";
             document.getElementById("sheet-prod-desc").textContent = prod.description;
             document.getElementById("sheet-dakar-activity-label").textContent = appState.randomDakarMessage;
 
@@ -4141,7 +4176,7 @@
            const rawShipping = computeDakarShipping(netSubtotal);
 const showShippingLine = Boolean(appState.showShippingInCart);
 const shipping = showShippingLine ? rawShipping : 0;
-const grandTotal = netSubtotal + shipping;
+const grandTotal = netSubtotal;
 
             updateFreeShippingGauge(netSubtotal);
             renderCrossSellCarousel(netSubtotal);
@@ -4196,7 +4231,7 @@ if (shipEl && showShippingLine) {
                         <div style="flex: 1;">
                             <div style="font-size: 13px; font-weight: 600;">${it.name}</div>
                             <div style="font-size: 12px; color: var(--ink-slate); margin-top: 2px;">
-                                ${it.size === "Unique" ? "Taille unique" : "Taille : <strong>" + it.size + "</strong>"} • ${formatFCFA(it.price)}
+                                ${sdSizeUI(it, idx)} • ${formatFCFA(it.price)}
                             </div>
                             <div class="qty-stepper">
                                 <button type="button" class="step-btn" onclick="changeCartItemQty(${idx}, -1)" aria-label="Moins">−</button>
@@ -4335,12 +4370,13 @@ if (shipEl && showShippingLine) {
             const { amount: discountAmt, promoObj } = computePromoDiscountAmount();
             const netSubtotal = Math.max(0, rawSubtotal - discountAmt);
             const shipping = computeDakarShipping(netSubtotal);
-            const total = netSubtotal + shipping;
+            const total = netSubtotal;
 
             const orderNum = "SD-" + Math.floor(100000 + Math.random() * 900000);
             const newOrder = {
                 id: window.sdToken ? sdToken() : orderNum,
                 number: orderNum,
+                shipping: shipping,
                 date: new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }),
                 customerName,
                 customerPhone,
@@ -4368,7 +4404,7 @@ if (shipEl && showShippingLine) {
             document.getElementById("dakar-checkout-form").reset();
             clearSavedGPS();
             closeCartDrawer();
-            showToast(`Commande ${orderNum} validée ! Livraison Dakar en cours.`);
+            if (window.sdOrderDone) sdOrderDone(orderNum); else showToast(`Commande ${orderNum} validée !`);
         };
 
         window.sendCartToWhatsApp = function() {
@@ -4385,15 +4421,15 @@ if (shipEl && showShippingLine) {
             const { amount: discountAmt, promoObj } = computePromoDiscountAmount();
             const netSubtotal = Math.max(0, rawSubtotal - discountAmt);
             const shipping = computeDakarShipping(netSubtotal);
-            const total = netSubtotal + shipping;
+            const total = netSubtotal;
 
             const lines = appState.cart.map(it => `• ${it.name} (Taille : ${it.size}) × ${it.qty} — ${formatFCFA(it.price * it.qty)}`).join("\n");
             const promoLine = promoObj && discountAmt > 0 ? `\nRemise (${promoObj.code} -${promoObj.percent}%) : -${formatFCFA(discountAmt)}` : "";
-            const shipLine = shipping === 0 ? "Livraison Dakar : Offerte (0 FCFA)" : `Livraison Dakar : ${formatFCFA(shipping)}`;
+            const shipLine = shipping === 0 ? "Livraison Dakar : Offerte" : `Livraison Dakar : ${formatFCFA(shipping)} (payée au livreur)`;
             const gpsLine = appState.savedGPS ? `\n- Position GPS : ${appState.savedGPS.mapsUrl}` : "";
 
             const msg = encodeURIComponent(
-                `Bonjour SenDrip 👋, je souhaite passer commande :\n\n${lines}\n\nSous-total : ${formatFCFA(rawSubtotal)}${promoLine}\n${shipLine}\nTotal à régler : ${formatFCFA(total)}\n\n📍 Livraison à Dakar :\n- Client : ${customerName}\n- Téléphone : ${customerPhone}\n- Zone / Quartier : ${quarter}\n- Repère / Rue : ${address}${gpsLine}\n\nPaiement prévu : ${appState.paymentMethod}.`
+                `Bonjour SenDrip 👋, je souhaite passer commande :\n\n${lines}\n\nSous-total : ${formatFCFA(rawSubtotal)}${promoLine}\n${shipLine}\nTotal articles : ${formatFCFA(total)}\n(Livraison à régler au livreur à la réception)\n\n📍 Livraison à Dakar :\n- Client : ${customerName}\n- Téléphone : ${customerPhone}\n- Zone / Quartier : ${quarter || "Non précisé"}\n- Repère / Rue : ${address}${gpsLine}\n\nPaiement prévu : ${appState.paymentMethod}.`
             );
 
             window.open(`https://wa.me/${appState.whatsappPhone}?text=${msg}`, "_blank", "noopener,noreferrer");
@@ -4541,7 +4577,7 @@ if (shipEl && showShippingLine) {
             const category = document.getElementById("admin-prod-cat").value;
             const stock = Math.max(1, Number(document.getElementById("admin-prod-stock").value) || 3);
             const price = Number(document.getElementById("admin-prod-price").value);
-            const oldPrice = Number(document.getElementById("admin-prod-old").value);
+            const oldPrice = Number(document.getElementById("admin-prod-old").value) || 0;
             const img1 = document.getElementById("admin-prod-img1").value.trim();
             const img2 = document.getElementById("admin-prod-img2").value.trim() || img1;
             const img3 = document.getElementById("admin-prod-img3").value.trim() || img1;
@@ -4587,7 +4623,7 @@ if (shipEl && showShippingLine) {
             document.getElementById("admin-prod-cat").value = p.category;
             document.getElementById("admin-prod-stock").value = p.stock;
             document.getElementById("admin-prod-price").value = p.price;
-            document.getElementById("admin-prod-old").value = p.oldPrice;
+            document.getElementById("admin-prod-old").value = p.oldPrice || "";
             document.getElementById("admin-prod-img1").value = imgs[0];
             document.getElementById("admin-prod-img2").value = imgs[1];
             document.getElementById("admin-prod-img3").value = imgs[2];
@@ -4930,13 +4966,14 @@ window.toggleCartShippingDisplay = function(isChecked) {
         refreshCartDrawer();
         updateHeaderBackButton();
     </script>
+<div id="sd-done" class="sd-done" role="status"><span class="sd-done-ok">✓</span><div><b id="sd-done-t">Commande enregistrée</b><small>Suivez-la à tout moment</small></div><button type="button" onclick="sdShowOrder()">Voir ma commande</button><button type="button" class="sd-done-x" onclick="sdHideDone()" aria-label="Fermer">✕</button></div>
 <div id="sd-ov" class="sd-ov" onclick="sdCloseAll()"></div>
 <aside id="sd-menu" class="sd-side" aria-label="Menu">
   <div class="sd-side-head"><span>Menu</span><button type="button" class="sd-x" onclick="sdCloseAll()" aria-label="Fermer">✕</button></div>
   <nav class="sd-side-nav">
     <button type="button" onclick="sdGo('all')">Tout le catalogue</button>
     <button type="button" onclick="sdOpenPanel('favs')">Mes favoris</button>
-    <button type="button" onclick="sdOpenOrders()">Mes commandes</button>
+    <button type="button" id="sd-menu-orders" onclick="sdOpenOrders()">Mes commandes</button>
     <button type="button" id="sd-menu-acc" onclick="sdOpenAuth()">Se connecter / Créer un compte</button>
     <small class="sd-menu-note">Optionnel : gardez vos favoris sur tous vos appareils et recevez des offres de membres.</small>
     <button type="button" onclick="sdToSocial()">Nous contacter</button>
@@ -5092,7 +5129,11 @@ window.toggleCartShippingDisplay = function(isChecked) {
   };
   if (typeof window.openCartDrawer === "function") {
     const oc = window.openCartDrawer;
-    window.openCartDrawer = function () { prefill(); return oc.apply(this, arguments); };
+    window.openCartDrawer = function () {
+      const pm = $("product-detail-modal");
+      if (pm && pm.classList.contains("open")) closeProductModal();
+      prefill(); return oc.apply(this, arguments);
+    };
   }
 
   /* Réseaux sociaux + contact (réglables dans l'admin) */
@@ -5191,7 +5232,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     return `<div class="sd-ord"><div class="sd-ord-top"><b>${esc(o.number || o.id)}</b><span>${esc(o.date || "")}</span></div>
       <div class="sd-steps">${STEPS.map((t, i) => `<div class="${i <= k ? "on" : ""}"><i></i><small>${t}</small></div>`).join("")}</div>
       <ul>${(o.items || []).map((it) => `<li>${it.qty || 1} × ${esc(it.name)}${it.size ? " (" + esc(it.size) + ")" : ""}</li>`).join("")}</ul>
-      <p class="sd-ord-total">Total : ${formatFCFA(o.total || 0)}</p></div>`;
+      <p class="sd-ord-total">${o.shipping === undefined ? "Total" : "Total articles"} : ${formatFCFA(o.total || 0)}</p>${o.shipping === undefined ? "" : `<p class="sd-ord-ship">Livraison : ${o.shipping ? formatFCFA(o.shipping) : "offerte"}${o.shipping ? " · à régler au livreur à la réception" : ""}</p>`}</div>`;
   };
   const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } };
   const setLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -5224,6 +5265,63 @@ window.toggleCartShippingDisplay = function(isChecked) {
     } catch (e) { $("sd-empty").textContent = "Impossible de charger vos commandes. Réessayez."; }
   };
 
+  let doneTimer;
+  window.sdHideDone = () => { $("sd-done").classList.remove("show"); clearTimeout(doneTimer); };
+  window.sdOrderDone = (num) => {
+    const pm = $("product-detail-modal");
+    if (pm && pm.classList.contains("open")) closeProductModal();
+    if (typeof resetToHome === "function") resetToHome();
+    $("sd-done-t").textContent = "Commande " + num + " enregistrée";
+    $("sd-done").classList.add("show");
+    clearTimeout(doneTimer); doneTimer = setTimeout(sdHideDone, 25000);
+  };
+  window.sdShowOrder = () => {
+    sdHideDone(); sdOpenMenu();
+    const b = $("sd-menu-orders");
+    setTimeout(() => { b.scrollIntoView({ block: "center", behavior: "smooth" }); b.classList.remove("sd-hl"); void b.offsetWidth; b.classList.add("sd-hl"); }, 280);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".card-add-btn");
+    if (!b) return;
+    e.stopPropagation(); e.preventDefault();
+    const id = b.dataset.add;
+    if (sdInCart(id)) {
+      appState.cart = appState.cart.filter((i) => i.id !== id);
+      refreshCartDrawer(); showToast("Retiré du panier");
+      return;
+    }
+    const p = appState.products.find((x) => x.id === id); if (!p) return;
+    const multi = Array.isArray(p.sizes) && p.sizes.length > 1;
+    addItemToCart(id, multi ? (p.sizes.includes("M") ? "M" : p.sizes[0]) : undefined, true);
+    const it = appState.cart.find((i) => i.id === id);
+    if (it && multi) it.auto = true;
+    refreshCartDrawer();
+    showToast(multi ? "Ajouté. Choisissez la taille dans le panier." : "Ajouté au panier");
+  }, true);
+  const rcd = window.refreshCartDrawer;
+  window.refreshCartDrawer = function () {
+    const r = rcd.apply(this, arguments);
+    document.querySelectorAll(".card-add-btn").forEach((b) => {
+      const on = sdInCart(b.dataset.add);
+      b.classList.toggle("on", on);
+      b.querySelector(".lbl").textContent = on ? "Ajouté" : "Ajouter";
+    });
+    return r;
+  };
+  ["submitDakarOrder", "sendCartToWhatsApp"].forEach((n) => {
+    const f = window[n];
+    window[n] = function (e) {
+      const bad = appState.cart.find((it) => it.auto);
+      if (bad) {
+        if (e && e.preventDefault) e.preventDefault();
+        showToast("Choisissez la taille : " + bad.name);
+        const el = document.querySelector(".sd-size-sel.need");
+        if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.focus(); }
+        return;
+      }
+      return f.apply(this, arguments);
+    };
+  });
   window.sdShare = async () => {
     const p = appState.activeProduct; if (!p) return;
     const url = location.href.split("#")[0] + "#p=" + encodeURIComponent(p.id);
