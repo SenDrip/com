@@ -2511,6 +2511,10 @@ textarea.field-input{resize:vertical;font:inherit}
 
                     <div class="admin-panel-box">
                         <h2>Articles en boutique — Édition rapide</h2>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
+                            <button type="button" class="admin-mini-btn" onclick="sdStockAll(true)">Afficher le stock sur tous les articles</button>
+                            <button type="button" class="admin-mini-btn" onclick="sdStockAll(false)">Masquer le stock sur tous les articles</button>
+                        </div>
                         <div id="admin-catalog-list"></div>
                     </div>
                 </div>
@@ -4668,11 +4672,16 @@ if (shipEl && showShippingLine) {
             if (!prod) return;
             if (field === "featured") {
                 prod.isFeatured = Boolean(rawVal);
+            } else if (field === "showStock") {
+                prod.showStock = Boolean(rawVal);
             } else {
                 const n = Number(rawVal);
                 if (!Number.isFinite(n) || n <= 0) return;
                 if (field === "stock") prod.stock = Math.max(1, Math.round(n));
-                if (field === "price") prod.price = Math.max(500, Math.round(n));
+                if (field === "price") {
+                    const v = Math.max(500, Math.round(n));
+                    if (prod.basePrice !== undefined) { prod.basePrice = v; sdApplySale(prod); } else prod.price = v;
+                }
             }
             persistAll();
             renderStoreViews();
@@ -4945,6 +4954,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
                                     <span class="card-stock-chip ${stockSpec.tierClass}" style="position: static;">
                                         <span class="dot-6"></span><span>${stockSpec.text}</span>
                                     </span>
+                                    ${p.showStock === false ? '<span style="font-size:11px;color:var(--ink-muted)">masqué aux clients</span>' : ""}
                                     <label style="font-size: 11.5px; color: var(--ink-slate); display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
                                         <input type="checkbox" ${p.isFeatured ? "checked" : ""} onchange="inlineUpdateProductField('${p.id}', 'featured', this.checked)" style="width: 14px; height: 14px; accent-color: #0F3D91;">
                                         Vitrine accueil
@@ -4952,10 +4962,14 @@ window.toggleCartShippingDisplay = function(isChecked) {
                                 </div>
                                 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;">
                                     <label style="font-size: 11.5px; color: var(--ink-slate); display: inline-flex; align-items: center; gap: 4px;">Prix :
-                                        <input type="number" class="admin-inline-num" value="${p.price}" min="500" step="500" onchange="inlineUpdateProductField('${p.id}', 'price', this.value)">
+                                        <input type="number" class="admin-inline-num" value="${p.basePrice !== undefined ? p.basePrice : p.price}" min="500" step="500" onchange="inlineUpdateProductField('${p.id}', 'price', this.value)">
                                     </label>
                                     <label style="font-size: 11.5px; color: var(--ink-slate); display: inline-flex; align-items: center; gap: 4px;">Stock :
                                         <input type="number" class="admin-inline-num" style="width: 58px;" value="${p.stock}" min="1" max="99" onchange="inlineUpdateProductField('${p.id}', 'stock', this.value)">
+                                    </label>
+                                    <label style="font-size: 11.5px; color: var(--ink-slate); display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                        <input type="checkbox" ${p.showStock !== false ? "checked" : ""} onchange="inlineUpdateProductField('${p.id}', 'showStock', this.checked)" style="width: 14px; height: 14px; accent-color: #0F3D91;">
+                                        Afficher le stock aux clients
                                     </label>
                                 </div>
                             </div>
@@ -5615,6 +5629,11 @@ window.toggleCartShippingDisplay = function(isChecked) {
       <p class="sd-sub">Le comptage des visites démarre avec cette version du site. Les commandes viennent de tes vraies commandes.</p>
       <button type="button" class="btn-blue sd-wide" onclick="navigator.clipboard.writeText(sdStatsText).then(() => showToast('Résumé copié'))">Copier le résumé</button>
       <button type="button" class="btn-outline sd-wide" onclick="sdEnableNotifs()">Activer les notifications de commande</button>`;
+  };
+  window.sdStockAll = (on) => {
+    appState.products.forEach((p) => { p.showStock = on; });
+    persistAll(); renderStoreViews(); renderAdminAllTabs();
+    showToast(on ? "Stock affiché sur tous les articles" : "Stock masqué sur tous les articles");
   };
   window.sdShare = async () => {
     const p = appState.activeProduct; if (!p) return;
