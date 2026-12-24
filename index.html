@@ -2340,6 +2340,12 @@ textarea.field-input{resize:vertical;font:inherit}
 .modal-thumb-cell{flex:0 0 72px}
 .sd-img-row{display:flex;gap:6px;margin-bottom:6px}
 .sd-img-row input{flex:1;min-width:0}
+.sd-ord-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border-light);font-size:13px}
+.sd-ord-row .n{width:22px;color:var(--ink-muted);font-weight:700}
+.sd-ord-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd-ord-row em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--accent-blue);background:rgba(15,61,145,.08);padding:2px 7px;border-radius:999px}
+.sd-mv{width:30px;height:30px;border:1px solid var(--border-light);border-radius:8px;font-weight:700;background:#fff}
+.sd-mv:disabled{opacity:.3}
 </style>
 <link rel="preload" as="image" href="1logo-s.png.png">
 <script>try{var n=performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",c=+localStorage.getItem("sd_rf")||0;if(t==="reload"||t==="back_forward"){c++;if(c>=4){c=0}else{document.documentElement.classList.remove("sd-intro")}}else{c=0}localStorage.setItem("sd_rf",c)}catch(e){}</script>
@@ -2520,6 +2526,9 @@ textarea.field-input{resize:vertical;font:inherit}
                             <button type="button" class="admin-mini-btn" onclick="sdStockAll(true)">Afficher le stock sur tous les articles</button>
                             <button type="button" class="admin-mini-btn" onclick="sdStockAll(false)">Masquer le stock sur tous les articles</button>
                         </div>
+                        <details open style="margin-bottom:14px"><summary style="font-weight:700;font-size:14px;cursor:pointer;margin-bottom:6px">Ordre d'affichage (vitrine et catalogue)</summary>
+                            <p style="font-size:12.5px;color:var(--ink-slate);margin:0 0 8px;line-height:1.45">Le premier de la liste est le premier vu par les clients. Les articles marqués « Vitrine » sont ceux de la page d'accueil.</p>
+                            <div id="sd-order-box"></div></details>
                         <div id="admin-catalog-list"></div>
                     </div>
                 </div>
@@ -4529,7 +4538,7 @@ if (shipEl && showShippingLine) {
                 description,
                 isFeatured,
                 showStock: document.getElementById("admin-prod-showstock").checked,
-                featuredRank: prev ? prev.featuredRank : 1,
+                featuredRank: prev ? prev.featuredRank : Math.max(0, ...appState.products.map(x => Number(x.featuredRank) || 0)) + 1,
                 rating: sdNum("admin-prod-rating", 0, 5, prev ? prev.rating : 4.8),
                 reviews: sdNum("admin-prod-reviews", 0, 1e6, prev ? prev.reviews : 42),
                 sizes: prev ? prev.sizes : (category === "accessoires" ? ["Unique"] : ["XS", "S", "M", "L", "XL"])
@@ -5303,7 +5312,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     showToast(on ? "Réduction de " + pct + "% appliquée" : "Réduction retirée");
   };
   const rat = window.renderAdminAllTabs;
-  window.renderAdminAllTabs = function () { const r = rat.apply(this, arguments); sdRenderSaleBox(); return r; };
+  window.renderAdminAllTabs = function () { const r = rat.apply(this, arguments); sdRenderSaleBox(); sdRenderOrderBox(); return r; };
   window.sdGoHomeReload = () => { if (location.hash) location.href = location.href.split("#")[0]; else location.reload(); };
   const MS = () => Object.assign({ orderIntro: "Bonjour SenDrip 👋, je souhaite passer commande :", orderOutro: "", contactHello: "Bonjour SenDrip 👋, j'ai une question.", heroTitle: "" }, appState.messages || {});
   window.sdMsg = MS;
@@ -5510,6 +5519,19 @@ window.toggleCartShippingDisplay = function(isChecked) {
       setTimeout(go, 8500);
     };
   });
+  const sdOrdered = () => [...appState.products].sort((a, b) => (Number(a.featuredRank) || 99) - (Number(b.featuredRank) || 99));
+  window.sdRenderOrderBox = () => {
+    const box = $("sd-order-box"); if (!box) return;
+    const l = sdOrdered();
+    box.innerHTML = l.map((p, i) => `<div class="sd-ord-row"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span>${p.isFeatured ? "<em>Vitrine</em>" : ""}<button type="button" class="sd-mv" title="En premier" onclick="sdMove('${p.id}','top')" ${i === 0 ? "disabled" : ""}>⤒</button><button type="button" class="sd-mv" onclick="sdMove('${p.id}',-1)" ${i === 0 ? "disabled" : ""}>↑</button><button type="button" class="sd-mv" onclick="sdMove('${p.id}',1)" ${i === l.length - 1 ? "disabled" : ""}>↓</button></div>`).join("");
+  };
+  window.sdMove = (id, dir) => {
+    const l = sdOrdered(), i = l.findIndex((p) => p.id === id), j = dir === "top" ? 0 : i + dir;
+    if (i < 0 || j < 0 || j >= l.length) return;
+    const [it] = l.splice(i, 1); l.splice(j, 0, it);
+    l.forEach((p, k) => { p.featuredRank = k + 1; });
+    persistAll(); renderStoreViews(); sdRenderOrderBox();
+  };
   window.sdShare = async () => {
     const p = appState.activeProduct; if (!p) return;
     const url = location.href.split("#")[0] + "#p=" + encodeURIComponent(p.id);
