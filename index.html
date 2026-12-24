@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=Syne:wght@600&display=swap" rel="stylesheet">
     <!-- Carte interactive gratuite Leaflet.js pour Dakar -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" media="print" onload="this.media='all'">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
     <style>
         /* =====================================================================
            1. CHARTE 60 / 30 / 10 & TOKENS VISUELS SEN-DRIP
@@ -2186,7 +2186,7 @@
 .sd-social.light .sd-social-row a{color:var(--ink-black)}
 .sd-social.light .sd-ic{border-color:var(--border-light);color:var(--ink-black)}
 .sd-social.light a:hover .sd-ic{color:#fff}
-.sd-scroll{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent-blue);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--border-light);box-shadow:0 8px 22px -8px rgba(10,10,10,.3);transition:opacity .25s,transform .25s}
+.sd-scroll{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent-blue);background:#fff;border:1px solid var(--border-light);box-shadow:0 8px 22px -8px rgba(10,10,10,.3);transition:opacity .25s,transform .25s}
 .sd-scroll svg{transition:transform .3s}
 .sd-scroll.up svg{transform:rotate(180deg)}
 .sd-scroll:hover{transform:translateX(-50%) translateY(-2px)}
@@ -2208,8 +2208,8 @@
 @keyframes sdPop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
 @keyframes sdRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes sdLogo{from{opacity:0;transform:scale(.45) rotate(-16deg)}to{opacity:1;transform:none}}
-.sd-intro #home-view-section::before{animation:sdBloom 1.5s cubic-bezier(.16,1,.3,1) 1.25s backwards,sdDrift 9s ease-in-out 3s 1}
-.sd-intro #home-view-section::after{animation:sdRipple 1.7s cubic-bezier(.2,.7,.2,1) 1.3s backwards}
+.sd-intro #home-view-section::before{animation:sdBloom 1.5s cubic-bezier(.16,1,.3,1) 1.25s backwards}
+.sd-intro #home-view-section::after{animation:sdDots 1.5s cubic-bezier(.2,.7,.2,1) 1.3s backwards}
 .sd-intro .logo-top{animation:sdLogo .9s cubic-bezier(.34,1.56,.64,1) 1.35s backwards}
 .sd-intro .hero-pill{animation:sdPop .7s cubic-bezier(.34,1.56,.64,1) 1.5s backwards}
 .sd-intro .hero-title .w{animation:sdWord .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(1.6s + var(--i) * .07s)}
@@ -2218,7 +2218,6 @@
 .sd-intro .hero-section>:nth-child(4){animation-delay:2.15s}
 .sd-intro .hero-section>:nth-child(5){animation-delay:2.3s}
 .sd-intro .hero-section>:nth-child(2){animation:none}
-html.sd-intro{overflow:hidden}
 #sd-splash{display:none}
 .sd-intro #sd-splash{display:flex;position:fixed;inset:0;z-index:9999;background:#fff;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 24px 60px -14px rgba(15,61,145,.3);animation:sdCurtain .85s cubic-bezier(.76,0,.2,1) 1.25s forwards}
 .sd-sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;isolation:isolate}
@@ -2232,8 +2231,9 @@ html.sd-intro{overflow:hidden}
 .sd-sp-bar i:nth-child(3){background:#E31B23;animation-delay:.85s}
 @keyframes sdCurtain{from{transform:none;border-radius:0}to{transform:translateY(-104%);border-radius:0 0 50% 50% / 0 0 18vh 18vh}}
 @keyframes sdTrack{from{opacity:0;letter-spacing:.4em;filter:blur(6px)}to{opacity:1;letter-spacing:-.01em;filter:blur(0)}}
+@keyframes sdDots{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 @keyframes sdBar{from{transform:scaleX(0)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.sd-intro #sd-splash{display:none}html.sd-intro{overflow:auto}}
+@media(prefers-reduced-motion:reduce){.sd-intro #sd-splash{display:none}}
 @media(prefers-reduced-motion:reduce){.sd-intro *,.sd-intro *::before,.sd-intro *::after{animation:none!important}}
 .sd-share{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-soft);color:var(--ink-black);margin-left:auto;margin-right:8px;flex-shrink:0}
 .sd-ord{border:1px solid var(--border-light);border-radius:14px;padding:16px;margin-bottom:14px}
@@ -2328,9 +2328,21 @@ textarea.field-input{resize:vertical;font:inherit}
 .sd-st b{display:block;font-size:19px;letter-spacing:-.02em}
 .sd-st small{color:var(--ink-slate);font-size:11.5px}
 .sd-notif-btn{display:block;width:100%;margin-bottom:14px;padding:11px 14px;border:1px solid rgba(15,61,145,.3);border-radius:12px;color:var(--accent-blue);font-weight:600;font-size:13px;background:rgba(15,61,145,.04)}
+.products-grid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:32px 20px}
+.products-grid>.product-card,.products-grid>.sk-card{flex:0 0 calc((100% - 60px)/4);max-width:calc((100% - 60px)/4);min-width:0}
+@media(max-width:960px){.products-grid{gap:24px 12px}.products-grid>.product-card,.products-grid>.sk-card{flex-basis:calc((100% - 12px)/2);max-width:calc((100% - 12px)/2)}}
+.sk-img{aspect-ratio:4/5;border-radius:14px;background:linear-gradient(90deg,#f1f2f4,#e8e9ed,#f1f2f4);background-size:200% 100%;animation:skm 1.3s linear infinite}
+.sk-l{height:12px;border-radius:6px;margin-top:12px;background:#f1f2f4}
+.sk-l.s{width:55%}
+@keyframes skm{to{background-position:-200% 0}}
+.sd-img-count{position:absolute;right:8px;bottom:8px;z-index:6;padding:2px 8px;border-radius:999px;background:rgba(10,10,10,.55);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em;pointer-events:none}
+.modal-thumbs-bar{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.modal-thumb-cell{flex:0 0 72px}
+.sd-img-row{display:flex;gap:6px;margin-bottom:6px}
+.sd-img-row input{flex:1;min-width:0}
 </style>
 <link rel="preload" as="image" href="1logo-s.png.png">
-<script>try{if(sessionStorage.getItem("sd_intro")){document.documentElement.classList.remove("sd-intro")}else{sessionStorage.setItem("sd_intro","1")}}catch(e){}</script>
+<script>try{var n=performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",c=+localStorage.getItem("sd_rf")||0;if(t==="reload"||t==="back_forward"){c++;if(c>=4){c=0}else{document.documentElement.classList.remove("sd-intro")}}else{c=0}localStorage.setItem("sd_rf",c)}catch(e){}</script>
 </head>
 <body>
 <div id="sd-splash" aria-hidden="true"><div class="sd-sp-in"><img src="1logo-s.png.png" alt="" class="sd-sp-logo"><div class="sd-sp-word">SenDrip</div><div class="sd-sp-bar"><i></i><i></i><i></i></div></div></div>
@@ -2477,16 +2489,9 @@ textarea.field-input{resize:vertical;font:inherit}
                             </div>
                             <p class="span-2" style="font-size:12px;color:var(--ink-slate)">Collez le <strong>lien direct</strong> de chaque image (il finit par .jpg, .png ou .webp). Sur Postimages : choisissez « Lien direct ». Les photos ne sont ni compressées ni rognées par le site.</p>
                             <div class="field-group span-2">
-                                <label for="admin-prod-img1">URL / chemin Image 1 (Vue face) *</label>
-                                <input type="text" id="admin-prod-img1" class="field-input" placeholder="images/article-1.jpg ou https://..." required>
-                            </div>
-                            <div class="field-group span-2">
-                                <label for="admin-prod-img2">URL / chemin Image 2 (Vue dos / détail)</label>
-                                <input type="text" id="admin-prod-img2" class="field-input" placeholder="images/article-2.jpg ou https://...">
-                            </div>
-                            <div class="field-group span-2">
-                                <label for="admin-prod-img3">URL / chemin Image 3 (Vue portée / zoom)</label>
-                                <input type="text" id="admin-prod-img3" class="field-input" placeholder="images/article-3.jpg ou https://...">
+                                <label>Images de l'article (la 1re est la photo principale, 8 maximum)</label>
+                                <div id="admin-img-list"></div>
+                                <button type="button" class="admin-mini-btn" style="margin-top:6px" onclick="sdAddImgRow()">+ Ajouter une image</button>
                             </div>
                             <div class="field-group span-2">
                                 <label for="admin-prod-desc">Description *</label>
@@ -2607,6 +2612,13 @@ textarea.field-input{resize:vertical;font:inherit}
     <input type="checkbox" id="admin-show-shipping-cart" onchange="toggleCartShippingDisplay(this.checked)">
     <span>Afficher la livraison dans le panier</span>
 </label>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border-light); padding-top: 16px;">
+                        <h2 style="font-size: 15px;">Catégories du catalogue</h2>
+                        <p style="font-size: 12.5px; color: var(--ink-slate); margin-bottom: 10px;">Elles apparaissent dans le menu, les filtres et le formulaire d'article. Une catégorie contenant des articles ne peut pas être supprimée.</p>
+                        <div id="sd-cats-box"></div>
+                        <div style="display:flex;gap:8px;margin-top:8px"><input id="sd-cat-new" class="field-input" placeholder="Nouvelle catégorie (ex : Casquettes)"><button type="button" class="btn-blue" style="padding:0 16px;font-size:13px" onclick="sdCatAdd()">Ajouter</button></div>
                     </div>
 
                     <div style="border-top: 1px solid var(--border-light); padding-top: 16px;">
@@ -2856,23 +2868,11 @@ textarea.field-input{resize:vertical;font:inherit}
                 <span id="sheet-slide-tag" class="modal-slide-tag">1 / 3 • Vue face</span>
                 <button type="button" class="modal-arrow prev" id="sheet-prev-arrow" aria-label="Image précédente">‹</button>
                 <button type="button" class="modal-arrow next" id="sheet-next-arrow" aria-label="Image suivante">›</button>
-                <div class="carousel-track-3" id="sheet-carousel-track">
-                    <div class="modal-slide-frame"><img class="slide-main" id="sheet-img-0" src="" alt=""></div>
-                    <div class="modal-slide-frame"><img class="slide-main" id="sheet-img-1" src="" alt=""></div>
-                    <div class="modal-slide-frame"><img class="slide-main" id="sheet-img-2" src="" alt=""></div>
-                </div>
-                <div class="carousel-dots-3">
-                    <button type="button" class="carousel-dot-item active" aria-label="Vue 1"></button>
-                    <button type="button" class="carousel-dot-item" aria-label="Vue 2"></button>
-                    <button type="button" class="carousel-dot-item" aria-label="Vue 3"></button>
-                </div>
+                <div class="carousel-track-3" id="sheet-carousel-track"></div>
+                <div class="carousel-dots-3" id="sheet-dots"></div>
             </div>
 
-            <div class="modal-thumbs-bar" id="sheet-thumbs-bar">
-                <button type="button" class="modal-thumb-cell active" data-idx="0"><img id="sheet-thumb-0" src="" alt="Miniature 1"></button>
-                <button type="button" class="modal-thumb-cell" data-idx="1"><img id="sheet-thumb-1" src="" alt="Miniature 2"></button>
-                <button type="button" class="modal-thumb-cell" data-idx="2"><img id="sheet-thumb-2" src="" alt="Miniature 3"></button>
-            </div>
+            <div class="modal-thumbs-bar" id="sheet-thumbs-bar"></div>
 
             <div class="modal-content-body">
                 <div class="modal-title-bar">
@@ -3156,160 +3156,7 @@ textarea.field-input{resize:vertical;font:inherit}
         /* =================================================================
            1. DONNÉES INITIALES (8 ARTICLES DONT 4 ENSEMBLES PHARES EN VITRINE)
            ================================================================= */
-        const INITIAL_PRODUCTS = [
-            {
-                id: "sd-1",
-                name: "Ensemble Nike Tech Fleece Noir",
-                category: "ensembles",
-                isFeatured: true,
-                featuredRank: 1,
-                price: 65000,
-                oldPrice: 98000,
-                stock: 2, // 1-3 : Pilule rouge urgente
-                rating: 4.9,
-                reviews: 142,
-                sizes: ["XS", "S", "M", "L", "XL"],
-                images: [
-                    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=85"
-                ],
-                description: "Ensemble Nike Tech Fleece noir profond intégral. Chaleur légère sans épaisseur superflue, poches zippées thermocollées et coupe unisexe ajustée."
-            },
-            {
-                id: "sd-2",
-                name: "Ensemble NOCTA Gris Chiné",
-                category: "ensembles",
-                isFeatured: true,
-                featuredRank: 2,
-                price: 68000,
-                oldPrice: 105000,
-                stock: 5, // 4-6 : Pilule orange
-                rating: 4.8,
-                reviews: 118,
-                sizes: ["XS", "S", "M", "L", "XL"],
-                images: [
-                    "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85"
-                ],
-                description: "Ensemble complet gris chiné inspiré de la capsule NOCTA. Maille technique structurée, finitions mates sobres et coupe unisexe équilibrée."
-            },
-            {
-                id: "sd-3",
-                name: "Ensemble Nike Tech Bleu Marine",
-                category: "ensembles",
-                isFeatured: true,
-                featuredRank: 3,
-                price: 65000,
-                oldPrice: 98000,
-                stock: 9, // 7+ : Pilule jaune
-                rating: 4.8,
-                reviews: 94,
-                sizes: ["XS", "S", "M", "L", "XL"],
-                images: [
-                    "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=900&q=85"
-                ],
-                description: "Ensemble deux pièces bleu marine nuit avec détails noirs contrastants. Confort thermique respirant et silhouette fuselée unisexe."
-            },
-            {
-                id: "sd-4",
-                name: "Ensemble Streetwear Crème & Noir",
-                category: "ensembles",
-                isFeatured: true,
-                featuredRank: 4,
-                price: 58000,
-                oldPrice: 89000,
-                stock: 3, // 1-3 : Pilule rouge urgente
-                rating: 4.7,
-                reviews: 76,
-                sizes: ["XS", "S", "M", "L", "XL"],
-                images: [
-                    "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=85"
-                ],
-                description: "Ensemble streetwear crème cassé et détails noirs mats, coton épais premium et pantalon assorti à coupe droite unisexe."
-            },
-            {
-                id: "sd-5",
-                name: "Veste Zippée Nike Tech Gris",
-                category: "hauts",
-                isFeatured: false,
-                featuredRank: 5,
-                price: 38000,
-                oldPrice: 58000,
-                stock: 6, // 4-6 : Pilule orange
-                rating: 4.7,
-                reviews: 64,
-                sizes: ["XS", "S", "M", "L", "XL"],
-                images: [
-                    "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85"
-                ],
-                description: "Veste zippée technique à capuche ergonomique et poche manche zippée. Coupe unisexe légère pour le quotidien à Dakar."
-            },
-            {
-                id: "sd-6",
-                name: "Lot de 3 paires de chaussettes Nike",
-                category: "accessoires",
-                isFeatured: false,
-                featuredRank: 6,
-                price: 8500,
-                oldPrice: 14000,
-                stock: 14, // 7+ : Pilule jaune
-                rating: 4.9,
-                reviews: 112,
-                sizes: ["Unique"],
-                images: [
-                    "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=85"
-                ],
-                description: "Lot de 3 paires de chaussettes mi-mollet côtelées avec semelle amortissante et maintien de la voûte plantaire."
-            },
-            {
-                id: "sd-7",
-                name: "Casquette Nike Club",
-                category: "accessoires",
-                isFeatured: false,
-                featuredRank: 7,
-                price: 11000,
-                oldPrice: 18000,
-                stock: 11, // 7+ : Pilule jaune
-                rating: 4.8,
-                reviews: 89,
-                sizes: ["Unique"],
-                images: [
-                    "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85"
-                ],
-                description: "Casquette structurée six panneaux en sergé de coton respirant avec visière incurvée et sangle arrière réglable."
-            },
-            {
-                id: "sd-8",
-                name: "Sacoche Nike Heritage",
-                category: "accessoires",
-                isFeatured: false,
-                featuredRank: 8,
-                price: 14000,
-                oldPrice: 22000,
-                stock: 4, // 4-6 : Pilule orange
-                rating: 4.7,
-                reviews: 71,
-                sizes: ["Unique"],
-                images: [
-                    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85"
-                ],
-                description: "Sacoche bandoulière compacte résistante à l'eau avec compartiment principal zippé et sangle réglable."
-            }
-        ];
+        const INITIAL_PRODUCTS = [];
 
         const INITIAL_CROSS_SELL_IDS = ["sd-6", "sd-7", "sd-8"];
 
@@ -3378,7 +3225,7 @@ textarea.field-input{resize:vertical;font:inherit}
         const DAKAR_CENTER = [14.7167, -17.4677];
 
         const KEYS = {
-            products: "sendrip_v9_products",
+            products: "sendrip_v10_products",
             orders: "sendrip_v9_orders",
             promos: "sendrip_v9_promos",
             crossSell: "sendrip_v9_crosssell",
@@ -3419,7 +3266,7 @@ textarea.field-input{resize:vertical;font:inherit}
             return `Un article a été livré à ${zone} ${timeAgo}`;
         }
 
-        const sdExtra = () => JSON.parse(JSON.stringify({ dakarShipping: appState.dakarShipping, outsideDakarShipping: appState.outsideDakarShipping, showShippingInCart: appState.showShippingInCart, social: appState.social, delivery: appState.delivery, messages: appState.messages, freeShipGoal: appState.freeShipGoal, payMethods: appState.payMethods }));
+        const sdExtra = () => JSON.parse(JSON.stringify({ dakarShipping: appState.dakarShipping, outsideDakarShipping: appState.outsideDakarShipping, showShippingInCart: appState.showShippingInCart, social: appState.social, delivery: appState.delivery, messages: appState.messages, freeShipGoal: appState.freeShipGoal, cats: appState.cats, payMethods: appState.payMethods }));
         window.sdFavs = (() => { try { return JSON.parse(localStorage.getItem("sd_favs") || "[]"); } catch (e) { return []; } })();
         window.sdIsFav = (id) => window.sdFavs.includes(id);
         window.sdApplySale = (p) => {
@@ -3431,6 +3278,17 @@ textarea.field-input{resize:vertical;font:inherit}
                 p.price = p.basePrice; p.oldPrice = p.baseOld || 0; delete p.basePrice; delete p.baseOld; p.salePct = 0;
             }
         };
+        window.sdAddImgRow = (v = "", first = false) => {
+            const box = document.getElementById("admin-img-list");
+            if (box.children.length >= 8) { showToast("8 images maximum par article"); return; }
+            const d = document.createElement("div");
+            d.className = "sd-img-row";
+            d.innerHTML = `<input type="text" class="field-input sd-img-in" placeholder="Lien direct de l'image ${box.children.length + 1}${first ? " (obligatoire)" : ""}" ${first ? "required" : ""}>${first ? "" : '<button type="button" class="admin-mini-btn danger" onclick="this.parentNode.remove()">Retirer</button>'}`;
+            d.querySelector("input").value = v;
+            box.appendChild(d);
+        };
+        window.sdImgRows = (vals) => { document.getElementById("admin-img-list").innerHTML = ""; (vals && vals.length ? vals : [""]).forEach((v, i) => sdAddImgRow(v, i === 0)); };
+        window.sdGetImgs = () => [...document.querySelectorAll("#admin-img-list .sd-img-in")].map(i => i.value.trim()).filter(Boolean);
         window.sdInCart = (id) => appState.cart.some(i => i.id === id);
         window.sdSizeUI = (it, idx) => {
             const p = appState.products.find(x => x.id === it.id) || {};
@@ -3466,7 +3324,11 @@ textarea.field-input{resize:vertical;font:inherit}
         Object.assign(appState, readStorage("sendrip_v9_extra", {}));
         appState.social = Object.assign({ instagram: "", snapchat: "", tiktok: "" }, appState.social);
         async function syncFromFirestore() {
-            if (typeof window.loadSenDripDoc !== "function") return;
+            if (typeof window.loadSenDripDoc !== "function") {
+                if ((window.__sdSyncTries = (window.__sdSyncTries || 0) + 1) < 40) setTimeout(syncFromFirestore, 300);
+                else { appState.synced = true; renderStoreViews(); }
+                return;
+            }
             try {
                 const remote = await window.loadSenDripDoc("sendrip", "etat_site");
                 if (!remote) return;
@@ -3484,9 +3346,11 @@ textarea.field-input{resize:vertical;font:inherit}
                 }
                 try { appState.promoUses = Object.fromEntries((await window.loadSenDripCol("promoUses")).map(d => [d.id, d.n])); } catch (e) {}
                 if (remote.extra) { Object.assign(appState, remote.extra); appState.social = Object.assign({ instagram: "", snapchat: "", tiktok: "" }, appState.social); }
+                appState.__r = true;
+                try { localStorage.setItem(KEYS.products, JSON.stringify(appState.products)); localStorage.setItem("sendrip_v9_extra", JSON.stringify(sdExtra())); } catch (e) {}
                 if (typeof renderStoreViews === "function") renderStoreViews();
                 if (typeof renderAdminAllTabs === "function") renderAdminAllTabs();
-            } catch (e) {}
+            } catch (e) {} finally { appState.synced = true; if (!appState.__r) { try { renderStoreViews(); } catch (e) {} } }
         }
 
         setTimeout(syncFromFirestore, 150); // 15 secondes après le chargement initial
@@ -3605,99 +3469,64 @@ textarea.field-input{resize:vertical;font:inherit}
         }
 
         function getThreeProductImages(prod) {
-            const list = Array.isArray(prod.images) ? prod.images.filter(u => u && String(u).trim()) : [];
-            const fb = buildFallbackSvg(prod.name);
-            const i1 = list[0] || fb;
-            const i2 = list[1] || i1;
-            const i3 = list[2] || i1;
-            return [i1, i2, i3];
+            const list = [...new Set((Array.isArray(prod.images) ? prod.images : []).map(u => String(u || "").trim()).filter(Boolean))].slice(0, 8);
+            return list.length ? list : [buildFallbackSvg(prod.name)];
         }
 
         /* =================================================================
            3. CARROUSEL 3 IMAGES SWIPEABLE & FLÈCHES
            ================================================================= */
-        function setupSwipeable3Carousel(container, onChangeCallback) {
+        let sdDrag = null;
+        window.addEventListener("mousemove", (e) => { if (sdDrag) sdDrag.move(e.clientX, e.clientY); });
+        window.addEventListener("mouseup", () => { if (sdDrag) { const d = sdDrag; sdDrag = null; d.end(); } });
+        function setupSwipeable3Carousel(container, onChange) {
             if (!container) return null;
             const track = container.querySelector(".carousel-track-3");
-            const dots = Array.from(container.querySelectorAll(".carousel-dot-item"));
             if (!track) return null;
-
-            let idx = 0;
-            let startX = 0;
-            let startY = 0;
-            let deltaX = 0;
-            let dragging = false;
-            let moved = false;
-
-            function slideTo(newIdx) {
-                idx = Math.max(0, Math.min(2, newIdx));
-                track.style.transition = "transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1)";
-                track.style.transform = `translateX(-${idx * 33.3333}%)`;
-                dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-                if (typeof onChangeCallback === "function") onChangeCallback(idx);
+            let idx = 0, startX = 0, startY = 0, deltaX = 0, dragging = false, moved = false;
+            const count = () => track.children.length || 1;
+            const step = () => 100 / count();
+            function slideTo(i, instant) {
+                idx = Math.max(0, Math.min(count() - 1, i));
+                track.style.transition = instant ? "none" : "transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1)";
+                track.style.transform = `translateX(-${idx * step()}%)`;
+                container.querySelectorAll(".carousel-dot-item").forEach((d, k) => d.classList.toggle("active", k === idx));
+                const c = container.querySelector(".sd-img-count");
+                if (c) c.textContent = (idx + 1) + "/" + count();
+                if (typeof onChange === "function") onChange(idx);
             }
-
-            dots.forEach((dot, i) => {
-                dot.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    slideTo(i);
-                });
+            container.addEventListener("click", (e) => {
+                const d = e.target.closest(".carousel-dot-item");
+                if (!d || !container.contains(d)) return;
+                e.stopPropagation();
+                slideTo([...d.parentNode.children].indexOf(d));
             });
-
-            function onStart(x, y) {
-                startX = x;
-                startY = y;
-                deltaX = 0;
-                dragging = true;
-                moved = false;
-                track.style.transition = "none";
-            }
-
+            function onStart(x, y) { startX = x; startY = y; deltaX = 0; dragging = true; moved = false; track.style.transition = "none"; }
             function onMove(x, y) {
                 if (!dragging) return;
-                const dx = x - startX;
-                const dy = y - startY;
+                const dx = x - startX, dy = y - startY;
                 if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
                 if (Math.abs(dx) > Math.abs(dy)) {
                     deltaX = dx;
                     const w = container.offsetWidth || 1;
-                    const shift = -(idx * 33.3333) + (deltaX / w) * 33.3333;
-                    track.style.transform = `translateX(${shift}%)`;
+                    track.style.transform = `translateX(${-(idx * step()) + (deltaX / w) * step()}%)`;
                 }
             }
-
             function onEnd() {
                 if (!dragging) return;
                 dragging = false;
-                if (deltaX < -30) slideTo(idx + 1);
-                else if (deltaX > 30) slideTo(idx - 1);
-                else slideTo(idx);
-
-                if (moved) {
-                    container.dataset.swiped = "1";
-                    setTimeout(() => { delete container.dataset.swiped; }, 120);
-                }
+                if (deltaX < -30) slideTo(idx + 1); else if (deltaX > 30) slideTo(idx - 1); else slideTo(idx);
+                if (moved) { container.dataset.swiped = "1"; setTimeout(() => { delete container.dataset.swiped; }, 120); }
             }
-
-            container.addEventListener("touchstart", (e) => {
-                if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
-            }, { passive: true });
-            container.addEventListener("touchmove", (e) => {
-                if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
-            }, { passive: true });
+            container.addEventListener("touchstart", (e) => { if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+            container.addEventListener("touchmove", (e) => { if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
             container.addEventListener("touchend", onEnd);
-
             container.addEventListener("mousedown", (e) => {
                 if (e.target.closest("button")) return;
                 onStart(e.clientX, e.clientY);
+                sdDrag = { move: onMove, end: onEnd };
             });
-            window.addEventListener("mousemove", (e) => { if (dragging) onMove(e.clientX, e.clientY); });
-            window.addEventListener("mouseup", () => { if (dragging) onEnd(); });
-
-            return {
-                slideTo,
-                getIndex: () => idx
-            };
+            return { slideTo, getIndex: () => idx, count };
         }
 
         function bindProductCardsInteractions(gridEl) {
@@ -3713,14 +3542,14 @@ textarea.field-input{resize:vertical;font:inherit}
                     prev.addEventListener("click", (e) => {
                         e.stopPropagation();
                         const c = ctrl.getIndex();
-                        ctrl.slideTo(c > 0 ? c - 1 : 2);
+                        ctrl.slideTo(c > 0 ? c - 1 : ctrl.count() - 1);
                     });
                 }
                 if (next && ctrl) {
                     next.addEventListener("click", (e) => {
                         e.stopPropagation();
                         const c = ctrl.getIndex();
-                        ctrl.slideTo(c < 2 ? c + 1 : 0);
+                        ctrl.slideTo(c < ctrl.count() - 1 ? c + 1 : 0);
                     });
                 }
 
@@ -3751,24 +3580,10 @@ textarea.field-input{resize:vertical;font:inherit}
                     <div class="product-media-box">
                         ${Number(prod.salePct) > 0 ? `<span class="sale-badge">-${prod.salePct}%</span>` : ""}
                         <button type="button" class="fav-btn ${sdIsFav(prod.id) ? 'on' : ''}" data-fav="${prod.id}" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.5 1.1 4.3 2.4l1.3 1.9 1.3-1.9c.8-1.3 2.300-2.400 4.300-2.400 3.700 0 5.500 3.900 4 7.300C19.500 16.400 12 21 12 21z"/></svg></button>
-                        <button type="button" class="card-arrow-btn prev" aria-label="Image précédente">‹</button>
-                        <button type="button" class="card-arrow-btn next" aria-label="Image suivante">›</button>
-                        <div class="carousel-track-3">
-                            <div class="carousel-slide-3">
-                                <img class="slide-main" src="${imgs[0]}" alt="${prod.name} — vue face" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
-                            </div>
-                            <div class="carousel-slide-3">
-                                <img class="slide-main" src="${imgs[1]}" alt="${prod.name} — vue dos" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
-                            </div>
-                            <div class="carousel-slide-3">
-                                <img class="slide-main" src="${imgs[2]}" alt="${prod.name} — vue portée" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">
-                            </div>
-                        </div>
-                        <div class="carousel-dots-3" aria-hidden="true">
-                            <button type="button" class="carousel-dot-item active" tabindex="-1"></button>
-                            <button type="button" class="carousel-dot-item" tabindex="-1"></button>
-                            <button type="button" class="carousel-dot-item" tabindex="-1"></button>
-                        </div>
+                        ${imgs.length > 1 ? `<button type="button" class="card-arrow-btn prev" aria-label="Image précédente">‹</button>
+                        <button type="button" class="card-arrow-btn next" aria-label="Image suivante">›</button>` : ""}
+                        <div class="carousel-track-3" style="width:${imgs.length * 100}%">${imgs.map((u, i) => `<div class="carousel-slide-3" style="flex:0 0 ${100 / imgs.length}%"><img class="slide-main" src="${u}" alt="${prod.name}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fb}';"></div>`).join("")}</div>
+                        ${imgs.length > 1 ? `<div class="carousel-dots-3" aria-hidden="true">${imgs.map((_, i) => `<button type="button" class="carousel-dot-item ${i ? "" : "active"}" tabindex="-1"></button>`).join("")}</div><span class="sd-img-count">1/${imgs.length}</span>` : ""}
                     </div>
                     <h3 class="card-title">${prod.name}</h3>
                     <div class="card-price-line">
@@ -3781,10 +3596,16 @@ textarea.field-input{resize:vertical;font:inherit}
         }
 
         function renderStoreViews() {
+            if (!appState.products.length) {
+                const sk = appState.synced ? '<p style="grid-column:1/-1;width:100%;text-align:center;color:var(--ink-slate);padding:40px 0">Les articles arrivent bientôt.</p>' : '<div class="sk-card"><div class="sk-img"></div><div class="sk-l"></div><div class="sk-l s"></div></div>'.repeat(4);
+                document.getElementById("showcase-4-grid").innerHTML = sk;
+                document.getElementById("full-catalog-grid").innerHTML = sk;
+                return;
+            }
             const featuredItems = appState.products
                 .filter(p => Boolean(p.isFeatured))
                 .sort((a, b) => (Number(a.featuredRank) || 99) - (Number(b.featuredRank) || 99));
-            const showcase4 = (featuredItems.length > 0 ? featuredItems : appState.products).slice(0, 4);
+            const showcase4 = (featuredItems.length > 0 ? featuredItems : appState.products.slice(0, 4));
 
             const showcaseGrid = document.getElementById("showcase-4-grid");
             showcaseGrid.innerHTML = showcase4.map(createProductCardMarkup).join("");
@@ -3868,30 +3689,22 @@ textarea.field-input{resize:vertical;font:inherit}
             if (sheetCarousel) return;
             const stage = document.getElementById("sheet-carousel-box");
             const tag = document.getElementById("sheet-slide-tag");
-            const thumbs = Array.from(document.querySelectorAll("#sheet-thumbs-bar .modal-thumb-cell"));
-
+            const bar = document.getElementById("sheet-thumbs-bar");
             sheetCarousel = setupSwipeable3Carousel(stage, (idx) => {
-                tag.textContent = `${idx + 1} / 3 • ${SLIDE_NAMES[idx] || ""}`;
-                thumbs.forEach((t, i) => t.classList.toggle("active", i === idx));
+                tag.textContent = `${idx + 1} / ${sheetCarousel ? sheetCarousel.count() : 1}`;
+                bar.querySelectorAll(".modal-thumb-cell").forEach((t, i) => t.classList.toggle("active", i === idx));
             });
-
-            thumbs.forEach(t => {
-                t.addEventListener("click", () => {
-                    const idx = Number(t.dataset.idx) || 0;
-                    if (sheetCarousel) sheetCarousel.slideTo(idx);
-                });
+            bar.addEventListener("click", (e) => {
+                const t = e.target.closest(".modal-thumb-cell");
+                if (t && sheetCarousel) sheetCarousel.slideTo(Number(t.dataset.idx) || 0);
             });
-
             document.getElementById("sheet-prev-arrow").addEventListener("click", () => {
-                if (!sheetCarousel) return;
                 const c = sheetCarousel.getIndex();
-                sheetCarousel.slideTo(c > 0 ? c - 1 : 2);
+                sheetCarousel.slideTo(c > 0 ? c - 1 : sheetCarousel.count() - 1);
             });
-
             document.getElementById("sheet-next-arrow").addEventListener("click", () => {
-                if (!sheetCarousel) return;
                 const c = sheetCarousel.getIndex();
-                sheetCarousel.slideTo(c < 2 ? c + 1 : 0);
+                sheetCarousel.slideTo(c < sheetCarousel.count() - 1 ? c + 1 : 0);
             });
         }
 
@@ -3964,20 +3777,18 @@ textarea.field-input{resize:vertical;font:inherit}
             const fb = buildFallbackSvg(prod.name);
             const stockSpec = getStockBadgeSpec(prod.stock);
 
-            [0, 1, 2].forEach(i => {
-                const big = document.getElementById(`sheet-img-${i}`);
-                big.src = imgs[i];
-                const bd = document.getElementById(`sheet-bd-${i}`);
-                if (bd) { bd.src = imgs[i]; bd.onerror = () => bd.removeAttribute("src"); }
-                big.alt = `${prod.name} — ${SLIDE_NAMES[i]}`;
-                big.onerror = () => { big.onerror = null; big.src = fb; };
+            const n = imgs.length, nm = String(prod.name).replace(/"/g, "&quot;");
+            const tr = document.getElementById("sheet-carousel-track");
+            tr.style.width = n * 100 + "%";
+            tr.innerHTML = imgs.map((u, i) => `<div class="modal-slide-frame" style="flex:0 0 ${100 / n}%"><img class="slide-main" src="${u}" alt="${nm}" ${i ? 'loading="lazy"' : ""} onerror="this.onerror=null;this.src='${fb}'"></div>`).join("");
+            document.getElementById("sheet-dots").innerHTML = n > 1 ? imgs.map((_, i) => `<button type="button" class="carousel-dot-item ${i ? "" : "active"}" aria-label="Vue ${i + 1}"></button>`).join("") : "";
+            const bar = document.getElementById("sheet-thumbs-bar");
+            bar.innerHTML = n > 1 ? imgs.map((u, i) => `<button type="button" class="modal-thumb-cell ${i ? "" : "active"}" data-idx="${i}"><img src="${u}" alt="Miniature ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='${fb}'"></button>`).join("") : "";
+            bar.style.display = n > 1 ? "" : "none";
+            ["sheet-prev-arrow", "sheet-next-arrow", "sheet-slide-tag"].forEach(id => { document.getElementById(id).style.display = n > 1 ? "" : "none"; });
+            document.getElementById("sheet-slide-tag").textContent = `1 / ${n}`;
 
-                const mini = document.getElementById(`sheet-thumb-${i}`);
-                mini.src = imgs[i];
-                mini.onerror = () => { mini.onerror = null; mini.src = fb; };
-            });
-
-            if (sheetCarousel) sheetCarousel.slideTo(0);
+            if (sheetCarousel) sheetCarousel.slideTo(0, true);
 
             document.getElementById("sheet-prod-title").textContent = prod.name;
             document.getElementById("sheet-rating-num").textContent = Number(prod.rating || 4.8).toFixed(1);
@@ -4498,6 +4309,8 @@ if (shipEl && showShippingLine) {
                 quarter,
                 address,
                 mapsUrl: appState.savedGPS ? appState.savedGPS.mapsUrl : "",
+                lat: appState.savedGPS ? appState.savedGPS.lat : null,
+                lng: appState.savedGPS ? appState.savedGPS.lng : null,
                 paymentMethod: appState.paymentMethod,
                 promoNote: promoObj && discountAmt > 0 ? `${promoObj.code} (-${promoObj.percent}% : -${formatFCFA(discountAmt)})` : "",
                 status: "En attente",
@@ -4698,9 +4511,7 @@ if (shipEl && showShippingLine) {
             const stock = Math.max(1, Number(document.getElementById("admin-prod-stock").value) || 3);
             const price = Number(document.getElementById("admin-prod-price").value);
             const oldPrice = Number(document.getElementById("admin-prod-old").value) || 0;
-            const img1 = document.getElementById("admin-prod-img1").value.trim();
-            const img2 = document.getElementById("admin-prod-img2").value.trim() || img1;
-            const img3 = document.getElementById("admin-prod-img3").value.trim() || img1;
+            const imgList = [...new Set(sdGetImgs())].slice(0, 8);
             const description = document.getElementById("admin-prod-desc").value.trim();
             const isFeatured = document.getElementById("admin-prod-featured").checked;
 
@@ -4714,7 +4525,7 @@ if (shipEl && showShippingLine) {
                 stock,
                 price,
                 oldPrice,
-                images: [img1, img2, img3],
+                images: imgList,
                 description,
                 isFeatured,
                 showStock: document.getElementById("admin-prod-showstock").checked,
@@ -4748,9 +4559,7 @@ if (shipEl && showShippingLine) {
             document.getElementById("admin-prod-price").value = p.basePrice !== undefined ? p.basePrice : p.price;
             document.getElementById("admin-prod-sale").value = p.salePct || "";
             document.getElementById("admin-prod-old").value = (p.basePrice !== undefined ? p.baseOld : p.oldPrice) || "";
-            document.getElementById("admin-prod-img1").value = imgs[0];
-            document.getElementById("admin-prod-img2").value = imgs[1];
-            document.getElementById("admin-prod-img3").value = imgs[2];
+            sdImgRows(Array.isArray(p.images) ? [...new Set(p.images.filter(Boolean))] : []);
             document.getElementById("admin-prod-desc").value = p.description;
             document.getElementById("admin-prod-featured").checked = Boolean(p.isFeatured);
             document.getElementById("admin-prod-showstock").checked = p.showStock !== false;
@@ -4766,6 +4575,7 @@ if (shipEl && showShippingLine) {
             document.getElementById("admin-edit-prod-id").value = "";
             document.getElementById("admin-cancel-edit-btn").style.display = "none";
             document.getElementById("catalog-form-title").textContent = "Ajouter un nouvel article";
+            sdImgRows([]);
         };
 
         window.removeAdminProduct = function(prodId) {
@@ -4921,11 +4731,11 @@ window.toggleCartShippingDisplay = function(isChecked) {
                                 </div>
                             </div>
                             <div style="font-size: 12.5px; color: var(--ink-slate);">
-                                Tél : <strong>${o.customerPhone}</strong> • Quartier : <strong>${o.quarter}</strong> (${o.address})
+                                Tél : <strong>${o.customerPhone}</strong> • Quartier : <strong>${o.quarter || "Non précisé"}</strong>${o.address ? " (" + o.address + ")" : ""}
                             </div>
                             <a href="${mapLink}" target="_blank" rel="noopener noreferrer" class="maps-launch-btn">
                                 <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                <span>Ouvrir dans Google Maps</span>
+                                <span>${o.mapsUrl ? "Ouvrir la position exacte (GPS)" : "Zone approximative : aucune position envoyée"}</span>
                             </a>
                             <div style="font-size: 12.5px; background: var(--bg-soft); padding: 8px 10px; border-radius: 8px;">
                                 ${(o.items || []).map(it => `${it.qty}× ${it.name} (${it.size})`).join(" • ")}
@@ -5221,7 +5031,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     saveProfile(); prefill(); showToast("Informations enregistrées");
   };
   function prefill() {
-    [["order-cust-name", profile.name], ["order-cust-phone", profile.phone]].forEach(([id, v]) => {
+    [["order-cust-name", profile.name], ["order-cust-phone", profile.phone], ["order-cust-address", profile.address], ["order-cust-quarter", profile.quarter]].forEach(([id, v]) => {
       const el = $(id); if (el && v && !el.value) el.value = v;
     });
   }
@@ -5233,7 +5043,8 @@ window.toggleCartShippingDisplay = function(isChecked) {
       try {
         const r = await window.loadSenDripDoc("users", u.uid);
         if (r) {
-          profile = { name: r.name || "", phone: r.phone || "", address: r.address || "" };
+          profile = { name: r.name || "", phone: r.phone || "", address: r.address || "", quarter: r.quarter || "", gps: r.gps || null };
+          if (profile.gps && profile.gps.lat && !appState.savedGPS) setDakarPoint(profile.gps.lat, profile.gps.lng, "Position enregistrée");
           (r.favs || []).forEach((id) => favs.includes(id) || favs.push(id));
           store();
         }
@@ -5278,7 +5089,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     persistAll(); renderSocial(); showToast("Réseaux enregistrés");
   };
   const rs = window.renderStoreViews;
-  window.renderStoreViews = function () { const r = rs.apply(this, arguments); renderSocial(); if (typeof updateDakarTimeAnchors === "function") updateDakarTimeAnchors(); sdApplyTexts(); if (typeof openFromHash === "function") openFromHash(); return r; };
+  window.renderStoreViews = function () { const r = rs.apply(this, arguments); renderSocial(); sdRenderCats(); sdObserveCards(); if (typeof updateDakarTimeAnchors === "function") updateDakarTimeAnchors(); sdApplyTexts(); if (typeof openFromHash === "function") openFromHash(); return r; };
   const oa = window.openAdminView;
   window.openAdminView = function () {
     const r = oa.apply(this, arguments);
@@ -5314,13 +5125,14 @@ window.toggleCartShippingDisplay = function(isChecked) {
     arrow.setAttribute("aria-label", up ? "Remonter en haut de la page" : "Descendre en bas de la page");
   };
   arrow.addEventListener("click", () => window.scrollTo({ top: atBottom() ? 0 : root.scrollHeight, behavior: "smooth" }));
-  window.addEventListener("scroll", updArrow, { passive: true });
+  let arrowTick = false;
+  window.addEventListener("scroll", () => { if (arrowTick) return; arrowTick = true; requestAnimationFrame(() => { updArrow(); arrowTick = false; }); }, { passive: true });
   window.addEventListener("resize", updArrow);
   if (window.ResizeObserver) new ResizeObserver(updArrow).observe(document.body);
   updArrow();
   const ht = document.querySelector(".hero-title");
   if (ht && !ht.querySelector(".w")) ht.innerHTML = ht.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
-  setTimeout(() => root.classList.remove("sd-intro"), 4600);
+  setTimeout(() => root.classList.remove("sd-intro"), 3300);
   /* Sécurité admin, commandes, promos, partage */
   window.sdUid = () => (user ? user.uid : "");
   window.sdLoadAdminData = async () => {
@@ -5348,7 +5160,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
   };
   const sp = window.saveAdminProduct;
   window.saveAdminProduct = function (e) {
-    const bad = [1, 2, 3].map((n) => $("admin-prod-img" + n).value.trim()).find((v) => /^https?:\/\/(www\.)?postimg\.cc\//i.test(v));
+    const bad = sdGetImgs().find((v) => /^https?:\/\/(www\.)?postimg\.cc\//i.test(v));
     if (bad) { e.preventDefault(); showToast("Lien de page Postimages : utilisez le « Lien direct » (i.postimg.cc/…)"); return; }
     return sp.apply(this, arguments);
   };
@@ -5375,7 +5187,7 @@ window.toggleCartShippingDisplay = function(isChecked) {
     watchOne(o.id);
     o.uid = user ? user.uid : ""; o.createdAt = Date.now();
     const ids = LS("sd_my_orders", "[]"); ids.unshift(o.id); setLS("sd_my_orders", ids.slice(0, 30));
-    if (user && (!profile.name || !profile.phone)) { profile.name = profile.name || o.customerName || ""; profile.phone = profile.phone || o.customerPhone || ""; saveProfile(); }
+    if (user) { profile = { ...profile, name: o.customerName || profile.name || "", phone: o.customerPhone || profile.phone || "", address: o.address || profile.address || "", quarter: o.quarter || profile.quarter || "", gps: o.lat ? { lat: o.lat, lng: o.lng } : (profile.gps || null) }; saveProfile(); }
     if (!(await window.saveSenDripDoc("orders", o.id, o))) { const q = LS("sd_pending", "[]"); q.push(o); setLS("sd_pending", q); }
   };
   setTimeout(() => { if (window.saveSenDripDoc) flushPending(); }, 4000);
@@ -5635,6 +5447,69 @@ window.toggleCartShippingDisplay = function(isChecked) {
     persistAll(); renderStoreViews(); renderAdminAllTabs();
     showToast(on ? "Stock affiché sur tous les articles" : "Stock masqué sur tous les articles");
   };
+  const DEFAULT_CATS = [{ id: "ensembles", name: "Ensembles" }, { id: "hauts", name: "Hauts" }, { id: "bas", name: "Bas" }, { id: "accessoires", name: "Accessoires" }, { id: "chaussures", name: "Chaussures" }];
+  const sdCats = () => (Array.isArray(appState.cats) && appState.cats.length ? appState.cats : DEFAULT_CATS);
+  let catSig = "";
+  window.sdRenderCats = () => {
+    const cs = sdCats(), sig = JSON.stringify(cs);
+    if (sig === catSig) return; catSig = sig;
+    Object.keys(RUBRIQUE_NAMES).forEach((k) => { if (k !== "all") delete RUBRIQUE_NAMES[k]; });
+    cs.forEach((c) => { RUBRIQUE_NAMES[c.id] = c.name; });
+    const all = [{ id: "all", name: "Tout" }, ...cs];
+    document.querySelector(".header-nav").innerHTML = all.map((c) => `<a href="#" class="header-nav-link" data-rub="${c.id}" onclick="event.preventDefault(); showCatalogView('${c.id}');">${esc(c.name)}</a>`).join("");
+    document.querySelector(".mobile-nav-strip").innerHTML = all.map((c) => `<button type="button" class="mobile-nav-btn" data-rub="${c.id}" onclick="showCatalogView('${c.id}')">${esc(c.name)}</button>`).join("");
+    $("rubrique-filter-chips").innerHTML = all.map((c) => `<button type="button" class="rubrique-chip" data-cat="${c.id}" onclick="showCatalogView('${c.id}')">${esc(c.name)}</button>`).join("");
+    const sel = $("admin-prod-cat"), cur = sel.value;
+    sel.innerHTML = cs.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join(""); if (cur) sel.value = cur;
+    const inCat = $("catalog-view-section").style.display === "block";
+    document.querySelectorAll(".header-nav-link, .mobile-nav-btn").forEach((el) => el.classList.toggle("active", inCat && el.dataset.rub === appState.activeRubrique));
+    document.querySelectorAll("#rubrique-filter-chips .rubrique-chip").forEach((el) => el.classList.toggle("active", el.dataset.cat === appState.activeRubrique));
+    sdRenderCatsAdmin();
+  };
+  window.sdRenderCatsAdmin = () => {
+    const box = $("sd-cats-box"); if (!box) return;
+    box.innerHTML = sdCats().map((c) => `<div style="display:flex;gap:8px;margin-bottom:6px"><input class="field-input" value="${esc(c.name)}" onchange="sdCatRename('${c.id}', this.value)"><button type="button" class="admin-mini-btn danger" onclick="sdCatDel('${c.id}')">Supprimer</button></div>`).join("");
+  };
+  const catSave = () => { persistAll(); catSig = ""; sdRenderCats(); renderStoreViews(); };
+  window.sdCatAdd = () => {
+    const name = $("sd-cat-new").value.trim(); if (!name) return;
+    const base = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "cat";
+    let id = base, k = 2; while (sdCats().some((c) => c.id === id) || id === "all") id = base + "-" + k++;
+    appState.cats = [...sdCats(), { id, name }]; $("sd-cat-new").value = ""; catSave(); showToast("Catégorie ajoutée");
+  };
+  window.sdCatRename = (id, v) => { v = v.trim(); if (!v) return; appState.cats = sdCats().map((c) => (c.id === id ? { ...c, name: v } : c)); catSave(); };
+  window.sdCatDel = (id) => {
+    if (appState.products.some((p) => p.category === id)) { showToast("Déplacez d'abord les articles de cette catégorie"); return; }
+    appState.cats = sdCats().filter((c) => c.id !== id); if (appState.activeRubrique === id) appState.activeRubrique = "all"; catSave(); showToast("Catégorie supprimée");
+  };
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const t = en.target.querySelector(".carousel-track-3");
+    if (!t || t.children.length < 2 || nudges >= 3 || document.documentElement.classList.contains("sd-intro")) return;
+    nudges++;
+    setTimeout(() => { try { const x = new DOMMatrix(getComputedStyle(t).transform).m41; t.animate([{ transform: `translateX(${x}px)` }, { transform: `translateX(${x - 34}px)`, offset: .45 }, { transform: `translateX(${x}px)` }], { duration: 1000, easing: "cubic-bezier(.3,.7,.3,1)" }); } catch (e) {} }, 400);
+  }), { threshold: .6 }) : null;
+  let nudges = 0;
+  window.sdObserveCards = () => { if (io) document.querySelectorAll("#showcase-4-grid .product-media-box, #full-catalog-grid .product-media-box").forEach((b) => io.observe(b)); };
+  /* Position GPS : demandée à la commande, mémorisée (appareil + compte) */
+  const sdp = window.setDakarPoint;
+  window.setDakarPoint = function (lat, lng, label) { sdp.apply(this, arguments); try { localStorage.setItem("sd_gps", JSON.stringify({ lat: Number(lat), lng: Number(lng) })); } catch (e) {} };
+  try { const g = JSON.parse(localStorage.getItem("sd_gps") || "null"); if (g && g.lat) setDakarPoint(g.lat, g.lng, "Position enregistrée"); } catch (e) {}
+  let geoBusy = false;
+  ["submitDakarOrder", "sendCartToWhatsApp"].forEach((n) => {
+    const f = window[n];
+    window[n] = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (appState.savedGPS || !navigator.geolocation || appState.cart.find((it) => it.auto)) return f.call(this, e);
+      if (geoBusy) return;
+      geoBusy = true; showToast("Récupération de votre position pour la livraison…");
+      let done = false;
+      const go = () => { if (done) return; done = true; geoBusy = false; f.call(this, e); };
+      navigator.geolocation.getCurrentPosition((p) => { setDakarPoint(p.coords.latitude, p.coords.longitude, "Position GPS"); go(); }, go, { enableHighAccuracy: true, timeout: 7000, maximumAge: 600000 });
+      setTimeout(go, 8500);
+    };
+  });
   window.sdShare = async () => {
     const p = appState.activeProduct; if (!p) return;
     const url = location.href.split("#")[0] + "#p=" + encodeURIComponent(p.id);
@@ -5650,6 +5525,8 @@ window.toggleCartShippingDisplay = function(isChecked) {
     if (appState.products.some((p) => p.id === id)) { hashDone = true; openProductModal(id); }
   };
   renderSocial();
+  sdRenderCats();
+  sdImgRows([]);
   sdApplyTexts();
   updateDakarTimeAnchors();
   openFromHash();
